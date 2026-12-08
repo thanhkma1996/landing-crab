@@ -206,7 +206,7 @@
   <link rel="apple-touch-icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     /* ====== CẤU HÌNH NHANH: đổi số Zalo / điện thoại ở phần <script> cuối trang ====== */
     :root {
@@ -501,17 +501,17 @@
     .float-btn.to-top.show { opacity: 1; visibility: visible; transform: none; }
     .float-btn.to-top:hover { background: var(--sea-soft); }
     .float-btn.to-top svg { width: 22px; height: 22px; }
-    /* Popup quà tặng góc phải dưới */
+    /* Popup quà tặng góc phải dưới (gọn) */
     .promo {
-      position: fixed; right: 96px; bottom: 20px; z-index: 99; width: 330px;
-      background: #fff; border-radius: 20px; box-shadow: 0 14px 40px rgba(60, 40, 20, .2);
-      border: 1px solid var(--line); padding: 16px 16px 16px 12px;
-      display: flex; gap: 12px; align-items: center;
-      opacity: 0; visibility: hidden; transform: translateY(24px);
-      transition: opacity .35s, transform .35s, visibility .35s;
+      position: fixed; right: 92px; bottom: 24px; z-index: 99; width: 232px;
+      background: #fff; border-radius: 16px; box-shadow: 0 10px 28px rgba(60, 40, 20, .18);
+      border: 1px solid var(--line); padding: 10px 12px 10px 8px;
+      display: flex; gap: 8px; align-items: center;
+      opacity: 0; visibility: hidden; transform: translateY(16px);
+      transition: opacity .3s, transform .3s, visibility .3s;
     }
     .promo.show { opacity: 1; visibility: visible; transform: none; }
-    .promo-gift { flex: none; width: 76px; height: 76px; animation: gift-shake 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+    .promo-gift { flex: none; width: 46px; height: 46px; animation: gift-shake 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
     .promo-gift .lid { animation: gift-lid 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
     @keyframes gift-shake {
       0%, 60%, 100% { transform: rotate(0); }
@@ -520,22 +520,41 @@
     }
     @keyframes gift-lid { 0%, 62%, 100% { transform: translateY(0); } 70%, 82% { transform: translateY(-5px); } }
     .promo-body { flex: 1; min-width: 0; }
-    .promo-body strong { display: block; font-size: 16px; color: #2f2e2a; line-height: 1.35; }
-    .promo-body p { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin: 4px 0 10px; }
-    .promo .btn { padding: 9px 16px; font-size: 14px; background: var(--coral); color: #fff; box-shadow: 0 6px 16px rgba(232, 132, 107, .35); }
+    .promo-body strong { display: block; font-size: 13px; color: #2f2e2a; line-height: 1.35; padding-right: 14px; }
+    .promo .btn { margin-top: 6px; padding: 6px 12px; font-size: 13px; background: var(--coral); color: #fff; box-shadow: 0 4px 10px rgba(232, 132, 107, .3); }
     .promo .btn:hover { background: #dd7259; }
     .promo-close {
-      position: absolute; top: 6px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%;
-      background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%;
+      background: transparent; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer;
     }
     .promo-close:hover { background: var(--sand); }
-    @media (max-width: 480px) {
-      .promo { left: 12px; right: 84px; width: auto; bottom: 16px; padding: 12px 10px; gap: 8px; }
-      .promo-gift { width: 56px; height: 56px; }
-      .promo-body strong { font-size: 15px; padding-right: 18px; }
-      .promo-body p { font-size: 12.5px; margin-bottom: 8px; }
+    .promo { width: 268px; padding-top: 14px; padding-bottom: 12px; }
+    .promo .btn { white-space: nowrap; }
+    .deal {
+      flex: none; width: 104px; display: flex; flex-direction: column; align-items: center;
+      transform: rotate(-4deg); animation: deal-pulse 2.4s ease-in-out infinite;
+      font-family: "Be Vietnam Pro", sans-serif; line-height: 1; user-select: none;
     }
-    @media (prefers-reduced-motion: reduce) { .promo-gift, .promo-gift .lid { animation: none; } }
+    .deal-top {
+      background: linear-gradient(180deg, #e5322d, #b8141a); color: #fff; font-weight: 800; font-size: 10.5px;
+      padding: 5px 8px; border-radius: 6px; letter-spacing: .02em; white-space: nowrap;
+      box-shadow: 0 2px 0 #7d0c10; position: relative; z-index: 2;
+    }
+    .deal-mid {
+      margin-top: 4px; color: #fff; font-weight: 900; font-size: 14px; letter-spacing: .03em;
+      background: #c4161c; padding: 3px 7px 4px; border-radius: 5px; white-space: nowrap;
+    }
+    .deal-big {
+      display: flex; align-items: baseline; gap: 2px; margin-top: -1px;
+      font-weight: 900; color: #ffd23f; -webkit-text-stroke: 4px #c4161c; paint-order: stroke fill;
+      text-shadow: 0 3px 0 #7d0c10; white-space: nowrap;
+    }
+    .deal-big b { font-size: 38px; font-weight: 900; }
+    .deal-big span { font-size: 21px; }
+    @keyframes deal-pulse { 0%, 70%, 100% { transform: rotate(-4deg) scale(1); } 80% { transform: rotate(-4deg) scale(1.08); } 90% { transform: rotate(-4deg) scale(.98); } }
+    .promo-body small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; padding-right: 12px; }
+    @media (max-width: 480px) { .promo { right: 84px; left: auto; bottom: 20px; width: 236px; padding-right: 8px; } .deal { width: 92px; } .promo .btn { padding: 6px 10px; font-size: 12.5px; } }
+    @media (prefers-reduced-motion: reduce) { .promo-gift, .promo-gift .lid, .deal { animation: none; } }
     @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .float-btn.zalo::before { animation: none; } html { scroll-behavior: auto; } }
   </style>
@@ -782,23 +801,14 @@
   <!-- Popup quà tặng -->
   <aside class="promo" id="promo" aria-label="Ưu đãi" aria-hidden="true">
     <button type="button" class="promo-close" aria-label="Đóng ưu đãi">×</button>
-    <svg class="promo-gift" viewBox="0 0 80 80" aria-hidden="true">
-      <ellipse cx="40" cy="74" rx="26" ry="4" fill="#eadfd2"/>
-      <rect x="14" y="34" width="52" height="38" rx="5" fill="#e8846b"/>
-      <rect x="35" y="34" width="10" height="38" fill="#3f7574"/>
-      <g class="lid">
-        <rect x="10" y="24" width="60" height="14" rx="4" fill="#f2a58f"/>
-        <rect x="35" y="24" width="10" height="14" fill="#5b9a99"/>
-        <path d="M40 24 C30 8 14 12 22 22 C26 26 34 25 40 24 Z" fill="#3f7574"/>
-        <path d="M40 24 C50 8 66 12 58 22 C54 26 46 25 40 24 Z" fill="#3f7574"/>
-        <circle cx="40" cy="23" r="4" fill="#5b9a99"/>
-      </g>
-      <circle cx="12" cy="16" r="2.5" fill="#f2c94c"/><circle cx="68" cy="12" r="2" fill="#f2c94c"/><circle cx="72" cy="30" r="1.8" fill="#e8846b"/>
-    </svg>
+    <div class="deal" role="img" aria-label="Khách hàng mới giảm thêm 1 triệu">
+      <span class="deal-top">KHÁCH HÀNG MỚI</span>
+      <span class="deal-mid">GIẢM THÊM</span>
+      <span class="deal-big"><b>1</b><span>TRIỆU</span></span>
+    </div>
     <div class="promo-body">
-      <strong>🎁 Ưu đãi hôm nay</strong>
-      <p>Miễn phí giao hàng nội thành cho đơn từ 3kg cua Cà Mau.</p>
-      <a class="btn js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="ưu đãi miễn phí giao hàng (đơn từ 3kg)">Mua hàng ngay</a>
+      <small>Ưu đãi cho đơn đầu tiên</small>
+      <a class="btn js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="ưu đãi khách hàng mới giảm thêm 1 triệu">Mua hàng ngay</a>
     </div>
   </aside>
 
