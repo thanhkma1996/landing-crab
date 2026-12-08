@@ -276,6 +276,8 @@
     .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(72px, 9vw, 104px); }
     .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
     .hero h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: 1.06; max-width: 13ch; }
+    .hero h1 .hl { color: var(--cooked); }
+    .hero h1 .hl-mark { white-space: nowrap; background: linear-gradient(transparent 68%, rgba(240, 179, 35, .55) 68% 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     .lede { font-size: 21px; color: var(--muted); max-width: 42ch; margin: 22px 0 30px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .facts { list-style: none; display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 17px; color: var(--muted); line-height: 1.4; }
@@ -528,7 +530,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Cua Cà Mau còn sống, chắc thịt, giao tận nhà</h1>
+          <h1>Cua <span class="hl">Cà Mau</span> <span class="hl hl-mark">còn sống</span>, chắc thịt, giao <span class="hl">tận nhà</span></h1>
           <p class="lede">Trung Crabs lấy cua ở các vuông nuôi Năm Căn, chọn từng con, buộc dây rồi đóng thùng gửi đi trong ngày.</p>
           <div class="hero-actions">
             <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-mark">Zalo</span>Nhắn Zalo đặt cua</a>
