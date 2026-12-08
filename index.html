@@ -440,6 +440,68 @@
       border: 0; background: #fff; font-size: 24px; cursor: pointer; color: var(--text);
     }
 
+    /* Thanh thông báo khuyến mại */
+    .announce {
+      background: linear-gradient(90deg, #3f7574, #4f8a88 50%, #3f7574); color: #fdf8f3;
+      font-size: 14px; font-weight: 500; overflow: hidden; position: relative; height: 40px;
+      display: flex; align-items: center;
+    }
+    .announce-track {
+      display: flex; width: max-content; animation: announce-run 38s linear infinite;
+    }
+    .announce:hover .announce-track, .announce:focus-within .announce-track { animation-play-state: paused; }
+    .announce-group { display: flex; align-items: center; gap: 40px; padding-right: 40px; white-space: nowrap; }
+    .announce-item { display: inline-flex; align-items: center; gap: 8px; }
+    .announce-item strong { color: #ffd9cc; font-weight: 700; }
+    .announce-cta {
+      background: var(--coral); color: #fff; font-weight: 700; font-size: 13px;
+      padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .announce-cta:hover { background: #dd7259; }
+    @keyframes announce-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 480px) { .announce { font-size: 13px; height: 36px; } .announce-track { animation-duration: 30s; } }
+    @media (prefers-reduced-motion: reduce) {
+      .announce-track { animation: none; }
+      .announce { overflow-x: auto; }
+    }
+
+    /* Đánh giá khách hàng */
+    .reviews { background: var(--sea-soft); }
+    .reviews-slider { position: relative; margin-top: 44px; --per: 3; --gap: 20px; }
+    .reviews-viewport { overflow: hidden; padding: 6px 2px 14px; }
+    .reviews-track { display: flex; gap: var(--gap); transition: transform .6s ease; will-change: transform; }
+    .review-card {
+      flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+      background: #fff; border-radius: var(--radius); border: 1px solid var(--line);
+      padding: 26px 24px; box-shadow: var(--shadow); text-align: left;
+      display: flex; flex-direction: column;
+    }
+    .review-stars { color: #f2b33d; font-size: 18px; letter-spacing: 2px; }
+    .review-card blockquote { margin: 12px 0 20px; color: var(--text); font-size: 16px; flex: 1; }
+    .review-card blockquote::before { content: "“"; color: var(--coral); font-size: 34px; line-height: 0; vertical-align: -12px; margin-right: 4px; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center;
+      background: var(--coral-soft); color: #c05a41; font-weight: 700; font-size: 17px;
+    }
+    .review-author strong { display: block; font-size: 15px; }
+    .review-author small { color: var(--muted); font-size: 13px; }
+    .reviews-nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; }
+    .reviews-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--sea); background: #fff;
+      color: var(--sea-dark); font-size: 18px; cursor: pointer; display: grid; place-items: center;
+    }
+    .reviews-btn:hover { background: var(--sea); color: #fff; }
+    .reviews-dots { display: flex; gap: 8px; }
+    .reviews-dots button {
+      width: 9px; height: 9px; border-radius: 999px; border: 0; padding: 0; background: #b9d6d4; cursor: pointer;
+      transition: width .3s, background .3s;
+    }
+    .reviews-dots button.active { width: 26px; background: var(--sea); }
+    @media (max-width: 960px) { .reviews-slider { --per: 2; } }
+    @media (max-width: 640px) { .reviews-slider { --per: 1; --gap: 14px; } .review-card { padding: 22px 20px; } }
+    @media (prefers-reduced-motion: reduce) { .reviews-track { transition: none; } }
+
     /* Quy trình */
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; counter-reset: step; }
     .step { text-align: center; padding: 10px; }
@@ -557,6 +619,26 @@
   </style>
 </head>
 <body>
+
+  <!-- Thanh thông báo khuyến mại tháng 12 -->
+  <div class="announce" role="region" aria-label="Khuyến mại tháng 12">
+    <div class="announce-track">
+      <div class="announce-group">
+          <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
+          <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong> · Cua gạch <strong>550k/kg</strong> – size 2–3 con/kg</span>
+          <span class="announce-item">✅ Cua sống tươi – không sống hoàn hàng</span>
+          <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn giá sỉ ưu đãi</span>
+          <a class="announce-cta js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay ›</a>
+      </div>
+      <div class="announce-group" aria-hidden="true">
+          <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
+          <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong> · Cua gạch <strong>550k/kg</strong> – size 2–3 con/kg</span>
+          <span class="announce-item">✅ Cua sống tươi – không sống hoàn hàng</span>
+          <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn giá sỉ ưu đãi</span>
+          <a class="announce-cta js-zalo" tabindex="-1" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay ›</a>
+      </div>
+    </div>
+  </div>
 
   <header>
     <div class="container nav">
@@ -688,6 +770,57 @@
     <button type="button" aria-label="Đóng">×</button>
     <img alt="" />
   </div>
+
+  <!-- ĐÁNH GIÁ KHÁCH HÀNG
+       Các thẻ có data-sample là NỘI DUNG MẪU. Thay bằng đánh giá thật của khách rồi xoá thuộc tính "hidden" ở thẻ <section> để hiện mục này. -->
+  <section id="danh-gia" class="reviews" hidden>
+    <div class="container center">
+      <span class="eyebrow">Khách hàng nói gì</span>
+      <h2>Đánh giá từ khách hàng</h2>
+      <p class="lead">Cảm nhận của những khách đã đặt cua Cà Mau tại Trung Crabs.</p>
+      <div class="reviews-slider" aria-roledescription="carousel" aria-label="Đánh giá khách hàng">
+        <div class="reviews-viewport">
+          <div class="reviews-track">
+          <article class="review-card" data-sample>
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <blockquote>Cua đến nơi còn khoẻ, bò nhanh. Thịt chắc, ngọt, cả nhà ăn rất khen.</blockquote>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">H</span><div><strong>Khách hàng mẫu 1</strong><small>TP.HCM</small></div></div>
+          </article>
+          <article class="review-card" data-sample>
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <blockquote>Giao ra Hà Nội mà cua vẫn sống hết. Cân đủ, dây buộc nhẹ, sẽ ủng hộ tiếp.</blockquote>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">L</span><div><strong>Khách hàng mẫu 2</strong><small>Hà Nội</small></div></div>
+          </article>
+          <article class="review-card" data-sample>
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <blockquote>Cua gạch đầy mai, gạch vàng béo. Shop tư vấn nhiệt tình qua Zalo.</blockquote>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">T</span><div><strong>Khách hàng mẫu 3</strong><small>Cần Thơ</small></div></div>
+          </article>
+          <article class="review-card" data-sample>
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <blockquote>Đặt làm quà biếu, đóng thùng cẩn thận. Người nhận rất ưng.</blockquote>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Khách hàng mẫu 4</strong><small>Đà Nẵng</small></div></div>
+          </article>
+          <article class="review-card" data-sample>
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <blockquote>Được mở thùng kiểm tra rồi mới trả tiền nên rất yên tâm.</blockquote>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">N</span><div><strong>Khách hàng mẫu 5</strong><small>Bình Dương</small></div></div>
+          </article>
+          <article class="review-card" data-sample>
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <blockquote>Hấp bia ăn ngọt thịt, càng to. Giá hợp lý so với chất lượng.</blockquote>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">P</span><div><strong>Khách hàng mẫu 6</strong><small>Vũng Tàu</small></div></div>
+          </article>
+          </div>
+        </div>
+        <div class="reviews-nav">
+          <button type="button" class="reviews-btn" data-dir="-1" aria-label="Đánh giá trước">‹</button>
+          <div class="reviews-dots" role="tablist" aria-label="Chọn đánh giá"></div>
+          <button type="button" class="reviews-btn" data-dir="1" aria-label="Đánh giá tiếp">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- BẢNG GIÁ -->
   <section id="bang-gia" class="pricing">
@@ -854,6 +987,60 @@
       promo.classList.remove("show"); promo.setAttribute("aria-hidden", "true");
       store.set("promoClosed", "1");
     });
+
+    // Slider đánh giá: tự chạy 4 giây/lần, dừng khi rê chuột hoặc chạm
+    (function () {
+      const slider = document.querySelector(".reviews-slider");
+      if (!slider) return;
+      const track = slider.querySelector(".reviews-track");
+      const cards = [...track.children];
+      const dotsBox = slider.querySelector(".reviews-dots");
+      let index = 0, timer = null, perView = 3;
+
+      const readPer = () => parseInt(getComputedStyle(slider).getPropertyValue("--per"), 10) || 1;
+      const maxIndex = () => Math.max(0, cards.length - perView);
+      const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+
+      function buildDots() {
+        dotsBox.innerHTML = "";
+        for (let i = 0; i <= maxIndex(); i++) {
+          const b = document.createElement("button");
+          b.type = "button"; b.setAttribute("aria-label", "Đánh giá " + (i + 1));
+          b.addEventListener("click", () => { go(i); restart(); });
+          dotsBox.appendChild(b);
+        }
+      }
+      function go(i) {
+        const max = maxIndex();
+        index = i > max ? 0 : i < 0 ? max : i;
+        track.style.transform = "translateX(" + (-index * step()) + "px)";
+        [...dotsBox.children].forEach((d, k) => d.classList.toggle("active", k === index));
+      }
+      function start() { stop(); timer = setInterval(() => go(index + 1), 4000); }
+      function stop() { clearInterval(timer); timer = null; }
+      function restart() { start(); }
+      function layout() { perView = readPer(); buildDots(); go(Math.min(index, maxIndex())); }
+
+      slider.querySelectorAll(".reviews-btn").forEach(b =>
+        b.addEventListener("click", () => { go(index + Number(b.dataset.dir)); restart(); }));
+      slider.addEventListener("mouseenter", stop);
+      slider.addEventListener("mouseleave", start);
+      slider.addEventListener("focusin", stop);
+      slider.addEventListener("focusout", start);
+      // Vuốt trên điện thoại
+      let x0 = null;
+      track.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+      track.addEventListener("touchend", e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        x0 = null; start();
+      });
+      document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+      let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+      window.reviewsLayout = layout;
+      layout(); start();
+    })();
 
     // Xem ảnh lớn
     const lb = document.getElementById("lightbox");
