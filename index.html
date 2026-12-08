@@ -77,6 +77,7 @@
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--sea-dark); }
+    .logo .brand { font-weight: 700; }
     .logo span { color: var(--coral); }
     .nav-links { display: flex; gap: 28px; font-weight: 500; font-size: 15px; color: var(--muted); }
     .nav-links a:hover { color: var(--sea-dark); }
@@ -97,7 +98,8 @@
       background: #fff; border-radius: 32px; padding: 12px; box-shadow: var(--shadow);
       position: relative;
     }
-    .hero-art img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+    .hero-art { max-width: 460px; justify-self: end; width: 100%; }
+    .hero-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; border-radius: 24px; }
     .hero-caption {
       position: absolute; left: 28px; bottom: 28px; background: rgba(255,255,255,.92);
       padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--sea-dark);
@@ -109,7 +111,7 @@
     }
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .hero-art { width: 100%; max-width: 420px; margin: 0 auto; }
+      .hero-art { max-width: 400px; margin: 0 auto; justify-self: center; }
     }
 
     /* Giới thiệu */
@@ -132,7 +134,7 @@
     .origin { background: var(--sand); }
     .origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
     .origin-photo { background: #fff; border-radius: 28px; padding: 12px; box-shadow: var(--shadow); position: relative; }
-    .origin-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
+    .origin-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
     .origin-photo .pin {
       position: absolute; top: 28px; left: 28px; background: #fff; color: var(--sea-dark);
       font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; box-shadow: var(--shadow);
@@ -149,7 +151,7 @@
     }
     .timeline strong { display: block; font-size: 17px; }
     .timeline span { color: var(--muted); font-size: 16px; }
-    @media (max-width: 860px) { .origin-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .origin-grid { grid-template-columns: 1fr; gap: 36px; } .origin-photo { max-width: 520px; width: 100%; margin: 0 auto; } }
 
     /* Chất lượng */
     .quality-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
@@ -192,27 +194,29 @@
     .price-card li::before { content: "✓"; color: var(--sea); font-weight: 700; margin-right: 10px; }
     .price-card .btn { justify-content: center; }
     .price-note { text-align: center; margin-top: 32px; color: var(--muted); font-size: 15px; }
-    @media (max-width: 900px) {
+    @media (max-width: 640px) {
       .price-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
       .price-card.featured { transform: none; }
     }
 
     /* Hình ảnh thực tế */
-    .gallery-wrap { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 20px; margin-top: 44px; align-items: stretch; }
+    .gallery-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin-top: 44px; align-items: stretch; max-width: 1000px; margin-left: auto; margin-right: auto; }
     .video-box {
       position: relative; border-radius: 22px; overflow: hidden; background: #000; box-shadow: var(--shadow);
     }
     .video-box video { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 9 / 16; }
+    .video-box { aspect-ratio: 9 / 16; width: 100%; align-self: start; }
     .video-box .label {
       position: absolute; top: 14px; left: 14px; background: var(--coral); color: #fff;
       font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; pointer-events: none;
     }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 14px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 14px; }
     .gallery button {
       border: 0; padding: 0; cursor: zoom-in; border-radius: 18px; overflow: hidden; position: relative;
       background: var(--sand); box-shadow: var(--shadow);
     }
-    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; aspect-ratio: 1 / 1; }
+    .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .gallery button { min-height: 0; }
     .gallery button:hover img { transform: scale(1.05); }
     .gallery figcaption {
       position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; text-align: left;
@@ -221,7 +225,11 @@
     }
     @media (max-width: 860px) {
       .gallery-wrap { grid-template-columns: 1fr; }
-      .video-box { max-width: 360px; width: 100%; margin: 0 auto; }
+      .video-box { max-width: 300px; width: 100%; margin: 0 auto; }
+      .gallery { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; gap: 10px; }
+      .gallery button { aspect-ratio: 1 / 1; }
+    }
+    @media (max-width: 480px) {
       .gallery { grid-template-columns: repeat(2, 1fr); }
     }
     .lightbox {
@@ -295,7 +303,7 @@
 
   <header>
     <div class="container nav">
-      <a href="#" class="logo"><img src="images/logo-mark.svg" alt="" width="44" height="44" /> Trung <span>Crabs</span></a>
+      <a href="#" class="logo"><img src="images/logo-mark.svg" alt="" width="44" height="44" /><b class="brand">Trung<span>Crabs</span></b></a>
       <nav class="nav-links">
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#nguon-goc">Nguồn gốc</a>
