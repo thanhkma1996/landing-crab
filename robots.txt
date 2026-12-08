@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thanhkma1996.github.io/landing-crab/sitemap.xml
+Sitemap: https://shop.trungcrabs.workers.dev/sitemap.xml
