@@ -435,7 +435,22 @@
     .float-contact { position: fixed; right: 18px; bottom: 18px; z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .float-btn { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; box-shadow: 0 6px 16px rgba(20, 26, 16, .25); }
     .float-btn.zalo { background: var(--zalo); font-size: 14px; }
-    .float-btn.phone { background: var(--cooked); font-size: 22px; }
+    .float-btn.phone { background: var(--cooked); color: #fff; }
+    .float-btn.phone svg { width: 26px; height: 26px; }
+    /* Rung nhẹ để gây chú ý: rung 0.8s rồi nghỉ, hai nút lệch nhịp nhau */
+    .float-btn.phone, .float-btn.zalo { animation: ring 2.4s ease-in-out infinite; }
+    .float-btn.zalo { animation-delay: 1.2s; }
+    .float-btn.phone:hover, .float-btn.zalo:hover { animation-play-state: paused; }
+    @keyframes ring {
+      0%, 34%, 100% { transform: rotate(0); }
+      4% { transform: rotate(-14deg) scale(1.06); }
+      8% { transform: rotate(12deg) scale(1.06); }
+      12% { transform: rotate(-10deg) scale(1.06); }
+      16% { transform: rotate(8deg) scale(1.04); }
+      20% { transform: rotate(-5deg); }
+      24% { transform: rotate(3deg); }
+      28% { transform: rotate(0); }
+    }
     .float-btn.to-top {
       width: 44px; height: 44px; border: 2px solid var(--mud); background: var(--paper); color: var(--mud); cursor: pointer;
       opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
@@ -467,7 +482,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .announce-track, .board, .promo-link { animation: none; }
+      .announce-track, .board, .promo-link, .float-btn.phone, .float-btn.zalo { animation: none; }
       .announce { overflow-x: auto; }
       .reviews-track { transition: none; }
     }
@@ -761,7 +776,7 @@
     <button type="button" class="float-btn to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
-    <a class="float-btn phone js-phone" href="tel:0969936385" aria-label="Gọi điện">📞</a>
+    <a class="float-btn phone js-phone" href="tel:0969936385" aria-label="Gọi điện"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
     <a class="float-btn zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
   </div>
 
