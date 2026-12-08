@@ -7,7 +7,7 @@
   <meta name="description" content="Cua Cà Mau chính gốc Năm Căn: cua thịt 410k/kg, cua gạch 550k/kg, size 2–3 con/kg. Giao tươi sống toàn quốc, không sống hoàn hàng. Zalo 0969 936 385." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://thanhkma1996.github.io/landing-crab/" />
-  <meta name="theme-color" content="#3f7574" />
+  <meta name="theme-color" content="#26301F" />
   <meta name="geo.region" content="VN-59" />
   <meta name="geo.placename" content="Năm Căn, Cà Mau" />
   <!-- Chia sẻ Facebook / Zalo -->
@@ -206,581 +206,408 @@
   <link rel="apple-touch-icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
-    /* ====== CẤU HÌNH NHANH: đổi số Zalo / điện thoại ở phần <script> cuối trang ====== */
+    /* Trung Crabs – bảng màu lấy từ con cua: mai cua sống, cua hấp, gạch vàng, thùng xốp */
     :root {
-      --cream: #fdf8f3;
-      --sand: #f6ede3;
-      --sea: #5b9a99;
-      --sea-dark: #3f7574;
-      --sea-soft: #e4f0ef;
-      --coral: #e8846b;
-      --coral-soft: #fbe7e0;
-      --text: #3b3a36;
-      --muted: #74716a;
-      --line: #eadfd2;
-      --radius: 18px;
-      --shadow: 0 10px 30px rgba(80, 60, 40, 0.08);
+      --mud: #26301F;        /* bùn rừng đước, chữ tiêu đề, nền tối */
+      --shell: #4A5A35;      /* mai cua sống */
+      --cooked: #C8401C;     /* cua hấp – giá, điểm nhấn */
+      --cooked-dark: #A9331A;
+      --roe: #F0B323;        /* gạch vàng */
+      --foam: #F4F5F1;       /* thùng xốp */
+      --paper: #FFFFFF;
+      --ink: #1E2219;
+      --muted: #586352;
+      --rule: #D6DCD0;
+      --zalo: #0068FF;
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --body: "Barlow", system-ui, sans-serif;
+      --hand: "Patrick Hand", "Comic Sans MS", cursive;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: "Be Vietnam Pro", system-ui, sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 17px;
-    }
-    img, svg { display: block; max-width: 100%; }
+    body { font-family: var(--body); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--foam); }
+    img, svg, video { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, 92%); margin: 0 auto; }
-    section { padding: 88px 0; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 14px; font-weight: 600; letter-spacing: .04em;
-      color: var(--sea-dark); background: var(--sea-soft);
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
-    }
-    h1, h2, h3 { line-height: 1.3; color: #2f2e2a; }
-    h2 { font-size: clamp(28px, 3.6vw, 38px); margin-bottom: 14px; }
-    .lead { color: var(--muted); max-width: 640px; }
-    .center { text-align: center; }
-    .center .lead { margin: 0 auto; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--roe); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(1160px, 90%); margin-inline: auto; }
+    main > section { padding: clamp(64px, 9vw, 112px) 0; }
+    h1, h2, h3 { font-family: var(--display); color: var(--mud); font-weight: 700; letter-spacing: -.005em; }
+    h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; max-width: 24ch; text-wrap: balance; }
+    h3 { font-size: 24px; line-height: 1.15; font-weight: 600; }
+    .intro { color: var(--muted); max-width: 60ch; margin-top: 16px; }
 
-    /* Buttons */
+    /* Nút */
     .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 26px; border-radius: 999px;
-      font-weight: 600; font-size: 16px; cursor: pointer;
-      transition: transform .2s, box-shadow .2s, background .2s;
-      border: 2px solid transparent;
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 6px;
+      font-family: var(--body); font-weight: 600; font-size: 17px; border: 2px solid transparent; cursor: pointer;
+      transition: background-color .15s, color .15s, border-color .15s;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-zalo { background: #0068ff; color: #fff; box-shadow: 0 8px 20px rgba(0, 104, 255, .25); }
-    .btn-zalo:hover { background: #0057d6; }
-    .btn-outline { border-color: var(--sea); color: var(--sea-dark); background: transparent; }
-    .btn-outline:hover { background: var(--sea-soft); }
-    .zalo-icon {
-      width: 26px; height: 26px; border-radius: 8px; background: #fff; color: #0068ff;
-      display: grid; place-items: center; font-weight: 700; font-size: 11px; letter-spacing: -.02em;
-    }
+    .btn-zalo { background: var(--zalo); color: #fff; }
+    .btn-zalo:hover { background: #0055D1; }
+    .btn-line { border-color: var(--mud); color: var(--mud); }
+    .btn-line:hover { background: var(--mud); color: var(--foam); }
+    .zalo-mark { background: #fff; color: var(--zalo); font-weight: 700; font-size: 11px; line-height: 1; border-radius: 4px; padding: 4px 5px; }
 
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(253, 248, 243, .92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--sea-dark); }
-    .logo .brand { font-weight: 700; }
-    .logo span { color: var(--coral); }
-    .nav-links { display: flex; gap: 28px; font-weight: 500; font-size: 15px; color: var(--muted); }
-    .nav-links a:hover { color: var(--sea-dark); }
-    .nav .btn { padding: 10px 18px; font-size: 15px; }
-    @media (max-width: 860px) { .nav-links { display: none; } }
+    /* Thanh thông báo */
+    .announce { background: var(--mud); color: #E6EADF; font-size: 15px; height: 40px; overflow: hidden; display: flex; align-items: center; }
+    .announce-track { display: flex; width: max-content; animation: announce-run 40s linear infinite; }
+    .announce:hover .announce-track, .announce:focus-within .announce-track { animation-play-state: paused; }
+    .announce-group { display: flex; align-items: center; gap: 44px; padding-right: 44px; white-space: nowrap; }
+    .announce-item strong { color: var(--roe); font-weight: 600; }
+    .announce-cta { background: var(--cooked); color: #fff; font-weight: 600; font-size: 14px; padding: 3px 12px; border-radius: 4px; }
+    .announce-cta:hover { background: var(--cooked-dark); }
+    @keyframes announce-run { to { transform: translateX(-50%); } }
+
+    /* Đầu trang */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(244, 245, 241, .95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { width: 42px; height: 42px; }
+    .brand { font-family: var(--display); font-size: 27px; font-weight: 700; color: var(--mud); letter-spacing: .005em; }
+    .brand span { color: var(--cooked); }
+    .nav-links { display: flex; gap: 26px; font-size: 16px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--mud); }
+    .nav .btn { padding: 9px 16px; font-size: 15px; }
+    @media (max-width: 900px) { .nav-links { display: none; } }
 
     /* Hero */
-    .hero { padding: 72px 0 96px; background: linear-gradient(180deg, var(--cream) 0%, var(--sea-soft) 100%); }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-    .hero h1 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 18px; }
-    .hero h1 em { font-style: normal; color: var(--coral); }
-    .hero p { color: var(--muted); font-size: 18px; margin-bottom: 30px; max-width: 540px; }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-stats { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; }
-    .hero-stats strong { display: block; font-size: 26px; color: var(--sea-dark); }
-    .hero-stats small { color: var(--muted); font-size: 14px; }
-    .hero-art {
-      background: #fff; border-radius: 32px; padding: 12px; box-shadow: var(--shadow);
-      position: relative;
-    }
-    .hero-art { max-width: 460px; justify-self: end; width: 100%; }
-    .hero-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; border-radius: 24px; }
-    .hero-caption {
-      position: absolute; left: 28px; bottom: 28px; background: rgba(255,255,255,.92);
-      padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--sea-dark);
-    }
-    .hero-badge {
-      position: absolute; top: -14px; right: 24px;
-      background: var(--coral); color: #fff; font-weight: 600; font-size: 14px;
-      padding: 8px 16px; border-radius: 999px; box-shadow: 0 6px 16px rgba(232, 132, 107, .35); white-space: nowrap;
-    }
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-art { max-width: 400px; margin: 0 auto; justify-self: center; }
-    }
+    .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(72px, 9vw, 104px); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .hero h1 { font-size: clamp(48px, 7.2vw, 94px); line-height: .94; max-width: 11ch; }
+    .lede { font-size: 20px; color: var(--muted); max-width: 42ch; margin: 22px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .facts { list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 32px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); line-height: 1.4; }
+    .facts strong { display: block; font-size: 17px; color: var(--mud); font-weight: 600; }
+    .hero-photo { position: relative; justify-self: end; width: 100%; max-width: 500px; padding-bottom: 72px; }
+    .hero-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; border-radius: 6px; }
 
-    /* Giới thiệu */
-    .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px; box-shadow: var(--shadow);
+    /* Bảng giá viết tay – điểm nhấn duy nhất của trang */
+    .board {
+      position: absolute; left: -44px; bottom: 0; width: 276px; background: var(--paper);
+      border: 2px solid var(--mud); border-radius: 3px; padding: 20px 22px 16px;
+      font-family: var(--hand); color: var(--mud); transform: rotate(-2.5deg);
+      box-shadow: 0 22px 30px -20px rgba(38, 48, 31, .6);
+      animation: board-in .8s cubic-bezier(.2, .9, .3, 1.25) .25s both;
     }
-    .card .icon {
-      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
-      font-size: 28px; margin-bottom: 18px; background: var(--coral-soft);
+    .board::before { content: ""; position: absolute; top: -13px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: rgba(240, 179, 35, .78); transform: rotate(3deg); }
+    .board-title { font-size: 28px; line-height: 1; margin-bottom: 10px; }
+    .board-row { display: flex; align-items: baseline; gap: 8px; font-size: 23px; line-height: 1.5; }
+    .board-row .leader { flex: 1; border-bottom: 2px dotted #98A291; transform: translateY(-6px); }
+    .board-row b { font-weight: 400; color: var(--cooked); font-size: 27px; }
+    .board small { display: block; font-size: 17px; color: var(--muted); margin-top: 6px; }
+    @keyframes board-in { from { opacity: 0; transform: translateY(-16px) rotate(-10deg); } to { opacity: 1; transform: rotate(-2.5deg); } }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo { justify-self: center; max-width: 460px; padding-bottom: 0; }
+      .board { position: relative; left: auto; bottom: auto; margin: -56px auto 0; width: min(290px, 86%); }
     }
-    .card:nth-child(2) .icon { background: var(--sea-soft); }
-    .card:nth-child(3) .icon { background: #fdf1d6; }
-    .card h3 { font-size: 20px; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 16px; }
-    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .facts { grid-template-columns: 1fr; gap: 12px; } }
 
     /* Nguồn gốc */
-    .origin { background: var(--sand); }
-    .origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    .origin-photo { background: #fff; border-radius: 28px; padding: 12px; box-shadow: var(--shadow); position: relative; }
-    .origin-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
-    .origin-photo .pin {
-      position: absolute; top: 28px; left: 28px; background: #fff; color: var(--sea-dark);
-      font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; box-shadow: var(--shadow);
-    }
-    .timeline { list-style: none; margin-top: 28px; }
-    .timeline li { position: relative; padding-left: 40px; padding-bottom: 22px; }
-    .timeline li::before {
-      content: ""; position: absolute; left: 9px; top: 8px; bottom: -6px; width: 2px; background: var(--line);
-    }
-    .timeline li:last-child::before { display: none; }
-    .timeline li::after {
-      content: ""; position: absolute; left: 2px; top: 6px; width: 16px; height: 16px;
-      border-radius: 50%; background: var(--sea); border: 3px solid var(--sand);
-    }
-    .timeline strong { display: block; font-size: 17px; }
-    .timeline span { color: var(--muted); font-size: 16px; }
-    @media (max-width: 860px) { .origin-grid { grid-template-columns: 1fr; gap: 36px; } .origin-photo { max-width: 520px; width: 100%; margin: 0 auto; } }
+    .origin { background: var(--paper); }
+    .origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .origin-text p + p { margin-top: 14px; }
+    .origin-text p { color: var(--muted); max-width: 52ch; }
+    .origin-text h2 + p { margin-top: 18px; }
+    .origin figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+    .origin figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .route { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 64px; border-top: 2px solid var(--mud); }
+    .route li { counter-increment: step; padding-top: 18px; }
+    .route li::before { content: counter(step); display: block; font-family: var(--display); font-size: 46px; font-weight: 700; line-height: 1; color: var(--cooked); margin-bottom: 10px; }
+    .route h3 { font-size: 22px; }
+    .route p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+    @media (max-width: 900px) { .origin-grid { grid-template-columns: 1fr; } .route { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .route { grid-template-columns: 1fr; gap: 8px; } }
 
-    /* Chất lượng */
-    .quality-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
-    .q-item {
-      display: flex; gap: 18px; align-items: flex-start;
-      background: #fff; border-radius: var(--radius); padding: 24px; border: 1px solid var(--line);
-    }
-    .q-item .check {
-      flex: none; width: 36px; height: 36px; border-radius: 50%;
-      background: var(--sea); color: #fff; display: grid; place-items: center; font-weight: 700;
-    }
-    .q-item h3 { font-size: 18px; margin-bottom: 4px; }
-    .q-item p { color: var(--muted); font-size: 16px; }
-    @media (max-width: 760px) { .quality-grid { grid-template-columns: 1fr; } }
-
-    /* Bảng giá */
-    .pricing { background: linear-gradient(180deg, var(--cream), var(--coral-soft)); }
-    .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; max-width: 780px; margin-left: auto; margin-right: auto; }
-    .price-card {
-      background: #fff; border-radius: 24px; padding: 32px 28px; text-align: center;
-      border: 1px solid var(--line); box-shadow: var(--shadow); position: relative;
-      display: flex; flex-direction: column;
-    }
-    .price-card.featured { border: 2px solid var(--coral); transform: translateY(-8px); }
-    .price-card .tag {
-      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--coral); color: #fff; font-size: 13px; font-weight: 600;
-      padding: 6px 14px; border-radius: 999px; white-space: nowrap;
-    }
-    .price-card .photo { height: auto;
-      width: calc(100% + 56px); margin: -32px -28px 20px; aspect-ratio: 4 / 3; object-fit: cover;
-      border-radius: 22px 22px 0 0;
-    }
-    .price-card h3 { font-size: 22px; }
-    .price-card .size { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
-    .price { font-size: 34px; font-weight: 700; color: var(--sea-dark); }
-    .price small { font-size: 16px; font-weight: 500; color: var(--muted); }
-    .price-card ul { list-style: none; text-align: left; margin: 20px 0 26px; flex: 1; }
-    .price-card li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 15px; color: var(--muted); }
-    .price-card li::before { content: "✓"; color: var(--sea); font-weight: 700; margin-right: 10px; }
-    .price-card .btn { justify-content: center; }
-    .price-note { text-align: center; margin-top: 32px; color: var(--muted); font-size: 15px; }
-    @media (max-width: 640px) {
-      .price-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
-      .price-card.featured { transform: none; }
-    }
+    /* Cam kết */
+    .promises { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 40px; }
+    .promises li { border-top: 1px solid var(--rule); padding: 22px 0 26px; }
+    .promises p { color: var(--muted); margin-top: 6px; max-width: 46ch; }
+    @media (max-width: 760px) { .promises { grid-template-columns: 1fr; } }
 
     /* Hình ảnh thực tế */
-    .gallery-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin-top: 44px; align-items: stretch; max-width: 1000px; margin-left: auto; margin-right: auto; }
-    .video-box {
-      position: relative; border-radius: 22px; overflow: hidden; background: #000; box-shadow: var(--shadow);
-    }
-    .video-box video { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 9 / 16; }
-    .video-box { aspect-ratio: 9 / 16; width: 100%; align-self: start; }
-    .video-box .label {
-      position: absolute; top: 14px; left: 14px; background: var(--coral); color: #fff;
-      font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; pointer-events: none;
-    }
+    .photos { background: var(--paper); }
+    .gallery-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 14px; margin-top: 40px; align-items: stretch; }
+    .video-box { position: relative; width: 100%; aspect-ratio: 9 / 16; align-self: start; border-radius: 6px; overflow: hidden; background: #000; }
+    .video-box video { width: 100%; height: 100%; object-fit: cover; }
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 14px; }
-    .gallery button {
-      border: 0; padding: 0; cursor: zoom-in; border-radius: 18px; overflow: hidden; position: relative;
-      background: var(--sand); box-shadow: var(--shadow);
-    }
-    .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-    .gallery button { min-height: 0; }
-    .gallery button:hover img { transform: scale(1.05); }
+    .gallery button { position: relative; min-height: 0; border: 0; padding: 0; cursor: zoom-in; border-radius: 6px; overflow: hidden; background: var(--foam); }
+    .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .gallery figcaption {
-      position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; text-align: left;
-      color: #fff; font-size: 14px; font-weight: 600; font-family: inherit;
-      background: linear-gradient(transparent, rgba(0,0,0,.55));
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; text-align: left;
+      color: #fff; font-family: var(--body); font-size: 15px; font-weight: 500;
+      background: linear-gradient(transparent, rgba(20, 26, 16, .7));
     }
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .gallery-wrap { grid-template-columns: 1fr; }
-      .video-box { max-width: 300px; width: 100%; margin: 0 auto; }
-      .gallery { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; gap: 10px; }
+      .video-box { max-width: 300px; margin: 0 auto; }
+      .gallery { grid-template-rows: none; gap: 10px; }
       .gallery button { aspect-ratio: 1 / 1; }
     }
-    @media (max-width: 480px) {
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-    }
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200; background: rgba(30, 28, 25, .88);
-      display: none; align-items: center; justify-content: center; padding: 24px;
-    }
+    @media (max-width: 480px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(20, 26, 16, .9); display: none; align-items: center; justify-content: center; padding: 24px; }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 16px; }
-    .lightbox button {
-      position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%;
-      border: 0; background: #fff; font-size: 24px; cursor: pointer; color: var(--text);
-    }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 4px; }
+    .lightbox button { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; font-size: 24px; cursor: pointer; color: var(--ink); }
 
-    /* Thanh thông báo khuyến mại */
-    .announce {
-      background: linear-gradient(90deg, #3f7574, #4f8a88 50%, #3f7574); color: #fdf8f3;
-      font-size: 14px; font-weight: 500; overflow: hidden; position: relative; height: 40px;
-      display: flex; align-items: center;
-    }
-    .announce-track {
-      display: flex; width: max-content; animation: announce-run 38s linear infinite;
-    }
-    .announce:hover .announce-track, .announce:focus-within .announce-track { animation-play-state: paused; }
-    .announce-group { display: flex; align-items: center; gap: 40px; padding-right: 40px; white-space: nowrap; }
-    .announce-item { display: inline-flex; align-items: center; gap: 8px; }
-    .announce-item strong { color: #ffd9cc; font-weight: 700; }
-    .announce-cta {
-      background: var(--coral); color: #fff; font-weight: 700; font-size: 13px;
-      padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
-    }
-    .announce-cta:hover { background: #dd7259; }
-    @keyframes announce-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @media (max-width: 480px) { .announce { font-size: 13px; height: 36px; } .announce-track { animation-duration: 30s; } }
-    @media (prefers-reduced-motion: reduce) {
-      .announce-track { animation: none; }
-      .announce { overflow-x: auto; }
-    }
-
-    /* Đánh giá khách hàng */
-    .reviews { background: var(--sea-soft); }
-    .reviews-slider { position: relative; margin-top: 44px; --per: 3; --gap: 20px; }
-    .reviews-viewport { overflow: hidden; padding: 6px 2px 14px; }
-    .reviews-track { display: flex; gap: var(--gap); transition: transform .6s ease; will-change: transform; }
-    .review-card {
-      flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
-      background: #fff; border-radius: var(--radius); border: 1px solid var(--line);
-      padding: 26px 24px; box-shadow: var(--shadow); text-align: left;
-      display: flex; flex-direction: column;
-    }
-    .review-stars { color: #f2b33d; font-size: 18px; letter-spacing: 2px; }
-    .review-card blockquote { margin: 12px 0 20px; color: var(--text); font-size: 16px; flex: 1; }
-    .review-card blockquote::before { content: "“"; color: var(--coral); font-size: 34px; line-height: 0; vertical-align: -12px; margin-right: 4px; }
+    /* Đánh giá (đang ẩn) */
+    .reviews-slider { position: relative; margin-top: 40px; --per: 3; --gap: 20px; }
+    .reviews-viewport { overflow: hidden; }
+    .reviews-track { display: flex; gap: var(--gap); transition: transform .6s ease; }
+    .review-card { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); background: var(--paper); border-top: 3px solid var(--shell); padding: 24px 22px; display: flex; flex-direction: column; }
+    .review-stars { color: var(--roe); letter-spacing: 2px; }
+    .review-card blockquote { margin: 10px 0 18px; flex: 1; }
     .review-author { display: flex; align-items: center; gap: 12px; }
-    .review-avatar {
-      width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center;
-      background: var(--coral-soft); color: #c05a41; font-weight: 700; font-size: 17px;
-    }
-    .review-author strong { display: block; font-size: 15px; }
-    .review-author small { color: var(--muted); font-size: 13px; }
-    .reviews-nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; }
-    .reviews-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--sea); background: #fff;
-      color: var(--sea-dark); font-size: 18px; cursor: pointer; display: grid; place-items: center;
-    }
-    .reviews-btn:hover { background: var(--sea); color: #fff; }
+    .review-avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--foam); color: var(--shell); font-weight: 700; }
+    .review-author strong { display: block; font-size: 16px; }
+    .review-author small { color: var(--muted); font-size: 14px; }
+    .reviews-nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 20px; }
+    .reviews-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--mud); background: transparent; color: var(--mud); font-size: 18px; cursor: pointer; }
+    .reviews-btn:hover { background: var(--mud); color: #fff; }
     .reviews-dots { display: flex; gap: 8px; }
-    .reviews-dots button {
-      width: 9px; height: 9px; border-radius: 999px; border: 0; padding: 0; background: #b9d6d4; cursor: pointer;
-      transition: width .3s, background .3s;
-    }
-    .reviews-dots button.active { width: 26px; background: var(--sea); }
+    .reviews-dots button { width: 9px; height: 9px; border-radius: 999px; border: 0; padding: 0; background: var(--rule); cursor: pointer; }
+    .reviews-dots button.active { width: 24px; background: var(--shell); }
     @media (max-width: 960px) { .reviews-slider { --per: 2; } }
-    @media (max-width: 640px) { .reviews-slider { --per: 1; --gap: 14px; } .review-card { padding: 22px 20px; } }
-    @media (prefers-reduced-motion: reduce) { .reviews-track { transition: none; } }
+    @media (max-width: 640px) { .reviews-slider { --per: 1; --gap: 14px; } }
 
-    /* Quy trình */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; counter-reset: step; }
-    .step { text-align: center; padding: 10px; }
-    .step .num {
-      width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
-      background: var(--sea-soft); color: var(--sea-dark); font-size: 26px; font-weight: 700;
-      display: grid; place-items: center; border: 2px dashed var(--sea);
+    /* Bảng giá */
+    .price-list { margin-top: 40px; border-bottom: 1px solid var(--rule); }
+    .price-row { display: grid; grid-template-columns: 200px 1fr auto; gap: 32px; align-items: center; padding: 28px 0; border-top: 1px solid var(--rule); }
+    .price-row img { width: 200px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+    .price-row h3 { font-size: 32px; }
+    .price-row .size { color: var(--muted); margin-top: 2px; }
+    .price-row .use { margin-top: 8px; max-width: 40ch; }
+    .price-buy { text-align: right; }
+    .price-tag { font-family: var(--display); font-size: 48px; font-weight: 700; line-height: 1; color: var(--cooked); white-space: nowrap; }
+    .price-tag small { font-size: 22px; color: var(--muted); font-weight: 600; }
+    .price-buy .btn { margin-top: 14px; }
+    .price-note { margin-top: 18px; color: var(--muted); max-width: 62ch; }
+    .how { margin-top: 64px; }
+    .how ol { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 18px; }
+    .how li { counter-increment: how; font-size: 16px; color: var(--muted); }
+    .how li::before { content: counter(how) ". "; font-weight: 700; color: var(--mud); }
+    .how li strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 760px) {
+      .price-row { grid-template-columns: 112px 1fr; gap: 16px 18px; }
+      .price-row img { width: 112px; }
+      .price-row h3 { font-size: 26px; }
+      .price-buy { grid-column: 1 / -1; text-align: left; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+      .price-buy .btn { justify-content: center; }
+      .price-tag { font-size: 40px; }
+      .price-buy .btn { margin-top: 0; }
+      .how ol { grid-template-columns: 1fr 1fr; }
     }
-    .step h3 { font-size: 18px; margin-bottom: 6px; }
-    .step p { color: var(--muted); font-size: 15px; }
-    @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 420px) { .how ol { grid-template-columns: 1fr; gap: 10px; } }
 
-    /* FAQ */
-    .faq { background: var(--sand); }
-    .faq-list { max-width: 760px; margin: 40px auto 0; }
-    details {
-      background: #fff; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--line);
-      padding: 18px 22px;
-    }
-    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    /* Hỏi đáp */
+    .faq { background: var(--paper); }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 64px); }
+    .faq-list { border-bottom: 1px solid var(--rule); }
+    details { border-top: 1px solid var(--rule); padding: 18px 0; }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 19px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--coral); font-size: 22px; line-height: 1; }
+    summary::after { content: "+"; color: var(--cooked); font-size: 24px; line-height: 1; }
     details[open] summary::after { content: "–"; }
-    details p { color: var(--muted); margin-top: 10px; font-size: 16px; }
+    details p { color: var(--muted); margin-top: 10px; max-width: 62ch; }
+    @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
 
-    /* CTA */
-    .cta-box {
-      background: var(--sea); color: #fff; border-radius: 32px; padding: 56px 40px; text-align: center;
-      background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,.12) 0 120px, transparent 121px),
-                        radial-gradient(circle at 90% 90%, rgba(255,255,255,.1) 0 160px, transparent 161px);
-    }
-    .cta-box h2 { color: #fff; }
-    .cta-box p { opacity: .9; margin-bottom: 28px; }
-    .cta-box .btn-outline { border-color: #fff; color: #fff; }
-    .cta-box .btn-outline:hover { background: rgba(255,255,255,.12); }
-    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    /* Kết trang */
+    .closing { background: var(--mud); color: #DDE3D6; }
+    .closing h2 { color: #fff; }
+    .closing p { max-width: 50ch; margin-top: 14px; }
+    .phone-big { display: inline-block; font-family: var(--display); font-weight: 700; font-size: clamp(52px, 8.5vw, 104px); line-height: 1; color: var(--roe); margin: 28px 0 28px; }
+    .phone-big:hover { color: #FFD15C; }
+    .closing .btn-line { border-color: #DDE3D6; color: #fff; }
+    .closing .btn-line:hover { background: #fff; color: var(--mud); }
+    .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
-    footer strong { color: var(--text); }
+    footer { padding: 32px 0 40px; font-size: 15px; color: var(--muted); }
+    .footer-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-inner img { width: 64px; height: 64px; }
+    footer address { font-style: normal; }
+    footer strong { color: var(--mud); }
 
-    /* Nút Zalo nổi */
-    .float-contact { position: fixed; right: 20px; bottom: 20px; z-index: 100; display: flex; flex-direction: column; gap: 12px; }
-    .float-btn {
-      width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
-      color: #fff; font-weight: 700; box-shadow: 0 8px 22px rgba(0,0,0,.18); position: relative;
-    }
-    .float-btn.zalo { background: #0068ff; font-size: 14px; }
-    .float-btn.zalo::before {
-      content: ""; position: absolute; inset: 0; border-radius: 50%;
-      border: 2px solid #0068ff; animation: ping 1.8s ease-out infinite;
-    }
-    .float-btn.phone { background: var(--coral); font-size: 24px; }
+    /* Nút nổi */
+    .float-contact { position: fixed; right: 18px; bottom: 18px; z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .float-btn { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; box-shadow: 0 6px 16px rgba(20, 26, 16, .25); }
+    .float-btn.zalo { background: var(--zalo); font-size: 14px; }
+    .float-btn.phone { background: var(--cooked); font-size: 22px; }
     .float-btn.to-top {
-      width: 48px; height: 48px; margin-left: 6px; border: 0; cursor: pointer;
-      background: #fff; color: var(--sea-dark); border: 2px solid var(--sea);
-      opacity: 0; visibility: hidden; transform: translateY(10px);
-      transition: opacity .25s, transform .25s, visibility .25s, background .2s;
+      width: 44px; height: 44px; border: 2px solid var(--mud); background: var(--paper); color: var(--mud); cursor: pointer;
+      opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
     }
-    .float-btn.to-top.show { opacity: 1; visibility: visible; transform: none; }
-    .float-btn.to-top:hover { background: var(--sea-soft); }
-    .float-btn.to-top svg { width: 22px; height: 22px; }
-    /* Popup sticker ưu đãi góc phải dưới */
-    .promo {
-      position: fixed; left: 16px; bottom: 16px; z-index: 99;
-      opacity: 0; visibility: hidden; transform: translateY(20px) scale(.9);
-      transition: opacity .35s, transform .35s cubic-bezier(.2,1.4,.4,1), visibility .35s;
-    }
+    .float-btn.to-top.show { opacity: 1; visibility: visible; }
+    .float-btn.to-top svg { width: 20px; height: 20px; }
+
+    /* Sticker ưu đãi góc trái dưới */
+    .promo { position: fixed; left: 16px; bottom: 16px; z-index: 99; opacity: 0; visibility: hidden; transform: translateY(20px) scale(.9); transition: opacity .35s, transform .35s cubic-bezier(.2, 1.4, .4, 1), visibility .35s; }
     .promo.show { opacity: 1; visibility: visible; transform: none; }
-    .promo-link {
-      display: flex; flex-direction: column; align-items: center; width: 150px; padding: 6px 4px 2px;
-      font-family: "Be Vietnam Pro", sans-serif; line-height: 1; text-decoration: none;
-      filter: drop-shadow(0 8px 14px rgba(120, 20, 10, .28));
-      animation: deal-pulse 2.6s ease-in-out infinite;
-    }
-    .deal-top {
-      transform: rotate(-6deg); background: linear-gradient(180deg, #f0413a, #c4161c);
-      color: #fff; font-weight: 900; font-size: 14px; letter-spacing: .02em; white-space: nowrap;
-      padding: 7px 12px 8px; border-radius: 8px; border: 2px solid #ffd23f; box-shadow: 0 3px 0 #7d0c10;
-    }
-    .deal-mid {
-      transform: rotate(-6deg); margin-top: 6px; color: #fff; font-weight: 900; font-size: 19px; letter-spacing: .02em;
-      -webkit-text-stroke: 5px #c4161c; paint-order: stroke fill; white-space: nowrap;
-      text-shadow: 0 3px 0 #7d0c10;
-    }
-    .deal-big {
-      transform: rotate(-6deg); display: flex; align-items: center; gap: 3px; margin-top: -2px; white-space: nowrap;
-      font-weight: 900; color: #ffd23f; -webkit-text-stroke: 6px #c4161c; paint-order: stroke fill;
-      text-shadow: 0 4px 0 #7d0c10, 0 6px 0 #5e080b;
-    }
-    .deal-big b { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: .02em; }
-    .deal-big span { font-size: 30px; }
-    .deal-cta {
-      margin-top: 8px; background: #fff; color: #c4161c; font-weight: 800; font-size: 12.5px;
-      padding: 6px 12px; border-radius: 999px; border: 2px solid #c4161c; white-space: nowrap;
-    }
-    .promo-link:hover .deal-cta { background: #c4161c; color: #fff; }
+    .promo-link { display: flex; flex-direction: column; align-items: center; width: 150px; padding: 6px 4px 2px; font-family: var(--display); line-height: 1; filter: drop-shadow(0 8px 14px rgba(120, 20, 10, .28)); animation: deal-pulse 2.6s ease-in-out infinite; }
+    .deal-top { transform: rotate(-6deg); background: linear-gradient(180deg, #F0413A, #C4161C); color: #fff; font-weight: 800; font-size: 16px; letter-spacing: .02em; white-space: nowrap; padding: 6px 12px 7px; border-radius: 6px; border: 2px solid #FFD23F; box-shadow: 0 3px 0 #7D0C10; }
+    .deal-mid { transform: rotate(-6deg); margin-top: 6px; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: .02em; -webkit-text-stroke: 5px #C4161C; paint-order: stroke fill; white-space: nowrap; text-shadow: 0 3px 0 #7D0C10; }
+    .deal-big { transform: rotate(-6deg); margin-top: -2px; white-space: nowrap; font-weight: 800; color: #FFD23F; -webkit-text-stroke: 6px #C4161C; paint-order: stroke fill; text-shadow: 0 4px 0 #7D0C10, 0 6px 0 #5E080B; }
+    .deal-big b { font-size: 56px; font-weight: 800; letter-spacing: .02em; }
+    .deal-cta { margin-top: 8px; background: #fff; color: #C4161C; font-family: var(--body); font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 2px solid #C4161C; white-space: nowrap; }
+    .promo-link:hover .deal-cta { background: #C4161C; color: #fff; }
     @keyframes deal-pulse { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.07); } 90% { transform: scale(.98); } }
-    .promo-close {
-      position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border: 0; border-radius: 50%;
-      background: #3b3a36; color: #fff; font-size: 15px; line-height: 1; cursor: pointer; z-index: 2;
-      box-shadow: 0 2px 6px rgba(0,0,0,.25);
-    }
-    .promo-close:hover { background: #000; }
+    .promo-close { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; z-index: 2; }
     @media (max-width: 480px) {
       .promo { left: 10px; bottom: 12px; }
-      .promo-link { width: 128px; }
-      .deal-top { font-size: 12px; padding: 6px 9px 7px; }
-      .deal-mid { font-size: 16px; }
-      .deal-big b { font-size: 38px; }
-      .deal-big span { font-size: 25px; }
+      .promo-link { width: 126px; }
+      .deal-top { font-size: 14px; padding: 5px 9px 6px; }
+      .deal-mid { font-size: 20px; }
+      .deal-big b { font-size: 46px; }
+      .announce { font-size: 14px; height: 36px; }
+      .announce-track { animation-duration: 32s; }
     }
-    @media (prefers-reduced-motion: reduce) { .promo-link { animation: none; } }
-    @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .float-btn.zalo::before { animation: none; } html { scroll-behavior: auto; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .announce-track, .board, .promo-link { animation: none; }
+      .announce { overflow-x: auto; }
+      .reviews-track { transition: none; }
+    }
   </style>
-</head>
+
 <body>
 
   <!-- Thanh thông báo khuyến mại tháng 12 -->
   <div class="announce" role="region" aria-label="Khuyến mại tháng 12">
     <div class="announce-track">
       <div class="announce-group">
-          <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
-          <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong> · Cua gạch <strong>550k/kg</strong> – size 2–3 con/kg</span>
-          <span class="announce-item">✅ Cua sống tươi – không sống hoàn hàng</span>
-          <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn giá sỉ ưu đãi</span>
-          <a class="announce-cta js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay ›</a>
+        <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
+        <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong>, cua gạch <strong>550k/kg</strong>, size 2–3 con một ký</span>
+        <span class="announce-item">✅ Cua không sống khi nhận thì hoàn hàng</span>
+        <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn có giá sỉ</span>
+        <a class="announce-cta js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay</a>
       </div>
       <div class="announce-group" aria-hidden="true">
-          <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
-          <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong> · Cua gạch <strong>550k/kg</strong> – size 2–3 con/kg</span>
-          <span class="announce-item">✅ Cua sống tươi – không sống hoàn hàng</span>
-          <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn giá sỉ ưu đãi</span>
-          <a class="announce-cta js-zalo" tabindex="-1" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay ›</a>
+        <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
+        <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong>, cua gạch <strong>550k/kg</strong>, size 2–3 con một ký</span>
+        <span class="announce-item">✅ Cua không sống khi nhận thì hoàn hàng</span>
+        <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn có giá sỉ</span>
+        <a class="announce-cta js-zalo" tabindex="-1" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay</a>
       </div>
     </div>
   </div>
 
   <header>
-    <div class="container nav">
-      <a href="./" class="logo" aria-label="Trung Crabs – Trang chủ"><img src="images/logo-mark.svg" alt="" width="44" height="44" /><b class="brand">Trung<span>Crabs</span></b></a>
-      <nav class="nav-links">
-        <a href="#gioi-thieu">Giới thiệu</a>
+    <div class="wrap nav">
+      <a href="./" class="logo" aria-label="Trung Crabs – Trang chủ"><img src="images/logo-mark.svg" alt="" width="42" height="42" /><span class="brand">Trung<span>Crabs</span></span></a>
+      <nav class="nav-links" aria-label="Các mục">
         <a href="#nguon-goc">Nguồn gốc</a>
-        <a href="#chat-luong">Chất lượng</a>
+        <a href="#cam-ket">Cam kết</a>
         <a href="#hinh-anh">Hình ảnh</a>
         <a href="#bang-gia">Bảng giá</a>
         <a href="#hoi-dap">Hỏi đáp</a>
       </nav>
-      <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-icon">Zalo</span>Đặt hàng</a>
+      <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-mark">Zalo</span>Đặt cua</a>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Đặc sản Đất Mũi – Chính gốc 100%</span>
-        <h1>Cua Cà Mau <em>tươi sống</em>,<br />chắc thịt, đầy gạch</h1>
-        <p>Cua được bắt mỗi ngày từ vùng rừng ngập mặn Năm Căn – Ngọc Hiển, đóng gói cẩn thận và giao tận tay bạn trên toàn quốc.</p>
-        <div class="hero-actions">
-          <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-icon">Zalo</span>Chat Zalo đặt cua</a>
-          <a class="btn btn-outline" href="#bang-gia">Xem bảng giá</a>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Cua Cà Mau còn sống, chắc thịt, giao tận nhà</h1>
+          <p class="lede">Trung Crabs lấy cua ở các vuông nuôi Năm Căn, chọn từng con, buộc dây rồi đóng thùng gửi đi trong ngày.</p>
+          <div class="hero-actions">
+            <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-mark">Zalo</span>Nhắn Zalo đặt cua</a>
+            <a class="btn btn-line js-phone" href="tel:0969936385">Gọi <span class="js-phone-text">0969 936 385</span></a>
+          </div>
+          <ul class="facts">
+            <li><strong>Giao 24–48h</strong>khắp cả nước</li>
+            <li><strong>100+ khách</strong>đã đặt cua</li>
+            <li><strong>Cua chết khi nhận</strong>được hoàn hàng</li>
+          </ul>
         </div>
-        <div class="hero-stats">
-          <div><strong>24–48h</strong><small>giao tươi toàn quốc</small></div>
-          <div><strong>100+</strong><small>khách hàng tin dùng</small></div>
-          <div><strong>Hoàn hàng</strong><small>nếu cua không sống</small></div>
-        </div>
-      </div>
 
-      <div class="hero-art">
-        <div class="hero-badge">Cân đủ – dây nhẹ</div>
-        <img src="images/cua-song.jpg" alt="Cua Cà Mau tươi sống vừa vớt khỏi bể" width="900" height="1200" fetchpriority="high" />
-        <span class="hero-caption">🦀 Cua vừa vớt lên – còn khoẻ, bò nhanh</span>
+        <div class="hero-photo">
+          <img src="images/cua-song.jpg" alt="Cua Cà Mau vừa vớt khỏi bể, còn sống" width="750" height="1000" fetchpriority="high" />
+          <div class="board" role="note" aria-label="Giá hôm nay">
+            <p class="board-title">Giá hôm nay</p>
+            <p class="board-row">Cua thịt <span class="leader"></span><b>410k</b>/kg</p>
+            <p class="board-row">Cua gạch <span class="leader"></span><b>550k</b>/kg</p>
+            <small>Size 2–3 con một ký. Cân trừ dây.</small>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- GIỚI THIỆU -->
-  <section id="gioi-thieu">
-    <div class="container center">
-      <span class="eyebrow">Giới thiệu</span>
-      <h2>Vì sao cua Cà Mau được yêu thích?</h2>
-      <p class="lead">Sống trong môi trường nước lợ giữa rừng đước, ăn tôm cá tự nhiên, cua Cà Mau có thịt ngọt đậm, chắc nịch và gạch béo ngậy – khác hẳn cua nuôi công nghiệp.</p>
-      <div class="about-grid" style="text-align:left">
-        <div class="card">
-          <div class="icon">🌿</div>
-          <h3>Nuôi sinh thái</h3>
-          <p>Cua sống tự nhiên dưới tán rừng đước, không dùng thức ăn công nghiệp, không chất tăng trọng.</p>
+    <!-- NGUỒN GỐC -->
+    <section id="nguon-goc" class="origin">
+      <div class="wrap">
+        <div class="origin-grid">
+          <div class="origin-text">
+            <h2>Từ vuông nuôi Năm Căn tới bếp nhà bạn</h2>
+            <p>Cua sống dưới tán rừng đước ở Năm Căn và Ngọc Hiển, ăn tôm cá tự nhiên trong nước lợ, không dùng thức ăn công nghiệp. Vì vậy thịt chắc, ngọt đậm, gạch béo hơn hẳn cua nuôi bể.</p>
+            <p>Shop mua thẳng từ bà con nuôi cua, không qua trung gian, nên biết rõ từng mẻ cua đến từ vuông nào.</p>
+          </div>
+          <figure>
+            <img src="images/thung-cua.jpg" alt="Thùng cua Cà Mau đã buộc dây, sẵn sàng giao" width="750" height="1000" loading="lazy" />
+            <figcaption>Một thùng cua vừa buộc dây xong, chuẩn bị gửi đi.</figcaption>
+          </figure>
         </div>
-        <div class="card">
-          <div class="icon">🦀</div>
-          <h3>Thịt chắc, ngọt</h3>
-          <p>Mỗi con được tuyển chọn kỹ: cua chắc, nặng tay, càng to, thịt trắng và ngọt tự nhiên.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🚚</div>
-          <h3>Giao tươi sống</h3>
-          <p>Đóng thùng xốp giữ ẩm, giao nhanh 24–48h toàn quốc. Cua đến tay vẫn khoẻ, bò nhanh.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- NGUỒN GỐC -->
-  <section id="nguon-goc" class="origin">
-    <div class="container origin-grid">
-      <div class="origin-photo">
-        <img src="images/thung-cua.jpg" alt="Thùng cua Cà Mau đã buộc dây, sẵn sàng giao" width="900" height="1200" loading="lazy" />
-        <span class="pin">📍 Năm Căn – Ngọc Hiển, Cà Mau</span>
+        <ol class="route" aria-label="Cua đi từ vuông nuôi tới nhà bạn">
+          <li><h3>Bắt cua lúc nước ròng</h3><p>Bà con thu cua ở vuông nuôi vào buổi sáng.</p></li>
+          <li><h3>Chọn và phân size</h3><p>Loại cua ốp, cua yếu; cân và chia theo số con mỗi ký.</p></li>
+          <li><h3>Buộc dây, đóng thùng</h3><p>Buộc dây lác, xếp thùng xốp giữ ẩm, khoét lỗ cho thoáng.</p></li>
+          <li><h3>Giao tới nhà</h3><p>Cua tới tay vẫn còn sống, bò khoẻ.</p></li>
+        </ol>
       </div>
-      <div>
-        <span class="eyebrow">Nguồn gốc</span>
-        <h2>Từ rừng đước Đất Mũi đến bàn ăn nhà bạn</h2>
-        <p class="lead">Cua được thu mua trực tiếp từ các hộ nuôi quảng canh tại Năm Căn, Ngọc Hiển – nơi có hệ sinh thái rừng ngập mặn lớn nhất Việt Nam. Không qua trung gian, rõ ràng nguồn gốc.</p>
-        <ul class="timeline">
-          <li><strong>Bắt cua mỗi sáng</strong><span>Bà con thu hoạch cua tại vuông nuôi khi nước ròng.</span></li>
-          <li><strong>Tuyển chọn & phân loại</strong><span>Loại bỏ cua ốp, cua yếu; phân size theo trọng lượng.</span></li>
-          <li><strong>Buộc dây & đóng thùng</strong><span>Buộc dây lác, xếp thùng xốp giữ ẩm, có lỗ thoáng khí.</span></li>
-          <li><strong>Giao đến tận nhà</strong><span>Vận chuyển nhanh, cua còn sống khoẻ khi đến tay bạn.</span></li>
+    </section>
+
+    <!-- CAM KẾT -->
+    <section id="cam-ket">
+      <div class="wrap">
+        <h2>Những điều shop cam kết khi bạn đặt cua</h2>
+        <ul class="promises">
+          <li><h3>Cua Cà Mau chính gốc</h3><p>Không trộn cua nơi khác vào đơn hàng.</p></li>
+          <li><h3>Cân đủ, dây nhẹ</h3><p>Cân trừ dây rõ ràng. Muốn xem, shop quay video lúc cân cho bạn.</p></li>
+          <li><h3>Cua không sống thì hoàn hàng</h3><p>Nhận cua thấy con nào chết, bạn chụp ảnh gửi Zalo, shop hoàn hàng.</p></li>
+          <li><h3>Mở thùng kiểm tra rồi mới trả tiền</h3><p>Shop giao COD: bạn xem cua trước, ưng mới thanh toán.</p></li>
         </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CHẤT LƯỢNG -->
-  <section id="chat-luong">
-    <div class="container center">
-      <span class="eyebrow">Cam kết chất lượng</span>
-      <h2>Chất lượng là uy tín của chúng tôi</h2>
-      <p class="lead">Mỗi đơn hàng đều được kiểm tra kỹ trước khi giao. Bạn chỉ việc nhận và thưởng thức.</p>
-      <div class="quality-grid" style="text-align:left">
-        <div class="q-item"><div class="check">✓</div><div><h3>Cua chính gốc Cà Mau</h3><p>Cam kết 100% cua Cà Mau, không trộn cua nơi khác.</p></div></div>
-        <div class="q-item"><div class="check">✓</div><div><h3>Cân đủ – dây nhẹ</h3><p>Cân trừ dây rõ ràng, đủ ký, quay video khi cân nếu khách yêu cầu.</p></div></div>
-        <div class="q-item"><div class="check">✓</div><div><h3>Cua sống tươi – không sống hoàn hàng</h3><p>Cua đến tay không còn sống, bạn chụp ảnh gửi qua Zalo, chúng tôi hoàn hàng ngay.</p></div></div>
-        <div class="q-item"><div class="check">✓</div><div><h3>Kiểm tra rồi mới thanh toán</h3><p>Hỗ trợ COD – mở thùng kiểm tra cua rồi mới trả tiền.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HÌNH ẢNH THỰC TẾ -->
-  <section id="hinh-anh">
-    <div class="container center">
-      <span class="eyebrow">Hình ảnh thực tế</span>
-      <h2>Cua thật – hàng thật – không chỉnh sửa</h2>
-      <p class="lead">Hình ảnh và video được chụp trực tiếp khi tuyển chọn, đóng thùng và chế biến cua.</p>
-      <div class="gallery-wrap">
-        <div class="video-box">
-          <video src="video/cua-ca-mau.mp4" poster="video/poster.jpg" controls muted playsinline loop preload="metadata"></video>
-          <span class="label">▶ Video thực tế</span>
-        </div>
-        <div class="gallery">
-          <button type="button" data-full="images/cua-trong-thung.jpg"><img src="images/cua-trong-thung.jpg" alt="Cua Cà Mau càng to trong thùng xốp" loading="lazy" /><figcaption>Càng to, chắc tay</figcaption></button>
-          <button type="button" data-full="images/cua-dong-thung.jpg"><img src="images/cua-dong-thung.jpg" alt="Cua được buộc dây cẩn thận trước khi đóng thùng" loading="lazy" /><figcaption>Buộc dây cẩn thận</figcaption></button>
-          <button type="button" data-full="images/thung-cua.jpg"><img src="images/thung-cua.jpg" alt="Thùng cua đã xếp sẵn để giao" loading="lazy" /><figcaption>Xếp thùng giao đi</figcaption></button>
-          <button type="button" data-full="images/cua-gach.jpg"><img src="images/cua-gach.jpg" alt="Cua gạch vàng sau khi hấp" loading="lazy" /><figcaption>Gạch vàng béo ngậy</figcaption></button>
-          <button type="button" data-full="images/cua-gach-son.jpg"><img src="images/cua-gach-son.jpg" alt="Cua gạch son đỏ đầy mai" loading="lazy" /><figcaption>Gạch son đỏ au</figcaption></button>
-          <button type="button" data-full="images/cang-cua-hap.jpg"><img src="images/cang-cua-hap.jpg" alt="Càng cua hấp thịt trắng chắc" loading="lazy" /><figcaption>Thịt càng trắng ngọt</figcaption></button>
+    <!-- HÌNH ẢNH THỰC TẾ -->
+    <section id="hinh-anh" class="photos">
+      <div class="wrap">
+        <h2>Ảnh và video chụp lúc chọn, đóng thùng và nấu cua</h2>
+        <p class="intro">Ảnh chụp bằng điện thoại, không chỉnh màu. Bấm vào ảnh để xem lớn.</p>
+        <div class="gallery-wrap">
+          <div class="video-box">
+            <video src="video/cua-ca-mau.mp4" poster="video/poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Video thùng cua Cà Mau thực tế"></video>
+          </div>
+          <div class="gallery">
+            <button type="button" data-full="images/cua-trong-thung.jpg"><img src="images/cua-trong-thung.jpg" alt="Cua Cà Mau càng to trong thùng xốp" loading="lazy" /><figcaption>Càng to, chắc tay</figcaption></button>
+            <button type="button" data-full="images/cua-dong-thung.jpg"><img src="images/cua-dong-thung.jpg" alt="Cua được buộc dây cẩn thận trước khi đóng thùng" loading="lazy" /><figcaption>Buộc dây từng con</figcaption></button>
+            <button type="button" data-full="images/thit-cang.jpg"><img src="images/thit-cang.jpg" alt="Thịt càng cua Cà Mau hấp" loading="lazy" /><figcaption>Thịt càng sau khi hấp</figcaption></button>
+            <button type="button" data-full="images/cua-gach.jpg"><img src="images/cua-gach.jpg" alt="Cua gạch vàng sau khi hấp" loading="lazy" /><figcaption>Gạch vàng</figcaption></button>
+            <button type="button" data-full="images/cua-gach-son.jpg"><img src="images/cua-gach-son.jpg" alt="Cua gạch son đỏ đầy mai" loading="lazy" /><figcaption>Gạch son đầy mai</figcaption></button>
+            <button type="button" data-full="images/cang-cua-hap.jpg"><img src="images/cang-cua-hap.jpg" alt="Càng cua hấp thịt trắng chắc" loading="lazy" /><figcaption>Càng cua hấp</figcaption></button>
+          </div>
         </div>
       </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+      <button type="button" aria-label="Đóng">×</button>
+      <img alt="" />
     </div>
-  </section>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
-    <button type="button" aria-label="Đóng">×</button>
-    <img alt="" />
-  </div>
-
-  <!-- ĐÁNH GIÁ KHÁCH HÀNG
-       Các thẻ có data-sample là NỘI DUNG MẪU. Thay bằng đánh giá thật của khách rồi xoá thuộc tính "hidden" ở thẻ <section> để hiện mục này. -->
-  <section id="danh-gia" class="reviews" hidden>
-    <div class="container center">
-      <span class="eyebrow">Khách hàng nói gì</span>
-      <h2>Đánh giá từ khách hàng</h2>
-      <p class="lead">Cảm nhận của những khách đã đặt cua Cà Mau tại Trung Crabs.</p>
-      <div class="reviews-slider" aria-roledescription="carousel" aria-label="Đánh giá khách hàng">
-        <div class="reviews-viewport">
-          <div class="reviews-track">
+    <!-- ĐÁNH GIÁ KHÁCH HÀNG
+         Các thẻ có data-sample là NỘI DUNG MẪU. Thay bằng đánh giá thật của khách rồi xoá thuộc tính "hidden" ở thẻ <section> để hiện mục này. -->
+    <section id="danh-gia" hidden>
+      <div class="wrap">
+        <h2>Khách đã đặt cua nói gì</h2>
+        <div class="reviews-slider" aria-roledescription="carousel" aria-label="Đánh giá khách hàng">
+          <div class="reviews-viewport">
+            <div class="reviews-track">
           <article class="review-card" data-sample>
             <div class="review-stars" aria-label="5 sao">★★★★★</div>
             <blockquote>Cua đến nơi còn khoẻ, bò nhanh. Thịt chắc, ngọt, cả nhà ăn rất khen.</blockquote>
@@ -811,131 +638,120 @@
             <blockquote>Hấp bia ăn ngọt thịt, càng to. Giá hợp lý so với chất lượng.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">P</span><div><strong>Khách hàng mẫu 6</strong><small>Vũng Tàu</small></div></div>
           </article>
+            </div>
+          </div>
+          <div class="reviews-nav">
+            <button type="button" class="reviews-btn" data-dir="-1" aria-label="Đánh giá trước">‹</button>
+            <div class="reviews-dots" aria-label="Chọn đánh giá"></div>
+            <button type="button" class="reviews-btn" data-dir="1" aria-label="Đánh giá tiếp">›</button>
           </div>
         </div>
-        <div class="reviews-nav">
-          <button type="button" class="reviews-btn" data-dir="-1" aria-label="Đánh giá trước">‹</button>
-          <div class="reviews-dots" role="tablist" aria-label="Chọn đánh giá"></div>
-          <button type="button" class="reviews-btn" data-dir="1" aria-label="Đánh giá tiếp">›</button>
+      </div>
+    </section>
+
+    <!-- BẢNG GIÁ -->
+    <section id="bang-gia">
+      <div class="wrap">
+        <h2>Giá cua hôm nay</h2>
+        <p class="intro">Giá đổi theo con nước và mùa. Nhắn Zalo để shop báo giá chính xác trong ngày.</p>
+        <div class="price-list">
+          <div class="price-row">
+            <img src="images/thit-cang.jpg" alt="Thịt càng cua Cà Mau hấp chắc, trắng ngọt" width="750" height="1000" loading="lazy" />
+            <div>
+              <h3>Cua thịt</h3>
+              <p class="size">Cua đực, size 2–3 con một ký</p>
+              <p class="use">Càng to, thịt chắc và ngọt. Hợp hấp bia, rang me, nướng muối ớt.</p>
+            </div>
+            <div class="price-buy">
+              <p class="price-tag">410.000đ <small>/kg</small></p>
+              <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="Cua thịt 2–3 con/kg"><span class="zalo-mark">Zalo</span>Đặt cua thịt</a>
+            </div>
+          </div>
+          <div class="price-row">
+            <img src="images/cua-gach.jpg" alt="Cua gạch Cà Mau với gạch vàng béo" width="750" height="1000" loading="lazy" />
+            <div>
+              <h3>Cua gạch</h3>
+              <p class="size">Cua cái, size 2–3 con một ký</p>
+              <p class="use">Gạch vàng béo, thơm. Hợp hấp, nấu cháo, làm quà biếu.</p>
+            </div>
+            <div class="price-buy">
+              <p class="price-tag">550.000đ <small>/kg</small></p>
+              <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="Cua gạch 2–3 con/kg"><span class="zalo-mark">Zalo</span>Đặt cua gạch</a>
+            </div>
+          </div>
+        </div>
+        <p class="price-note">Miễn phí giao hàng nội thành cho đơn từ 3kg. Shop nhận đóng hộp làm quà Tết theo yêu cầu.</p>
+
+        <div class="how">
+          <h3>Cách đặt cua</h3>
+          <ol>
+            <li><strong>Nhắn Zalo</strong> loại cua và số ký bạn cần.</li>
+            <li><strong>Shop báo giá</strong> trong ngày và hẹn giờ giao.</li>
+            <li><strong>Cua được đóng thùng</strong> và gửi đi ngay.</li>
+            <li><strong>Bạn mở thùng kiểm tra</strong> rồi mới trả tiền.</li>
+          </ol>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- BẢNG GIÁ -->
-  <section id="bang-gia" class="pricing">
-    <div class="container center">
-      <span class="eyebrow">Bảng giá tham khảo</span>
-      <h2>Giá cua Cà Mau hôm nay</h2>
-      <p class="lead">Giá thay đổi theo mùa và con nước. Nhắn Zalo để được báo giá chính xác trong ngày.</p>
-
-      <div class="price-grid">
-        <div class="price-card">
-          <img class="photo" width="750" height="1000" src="images/thit-cang.jpg" alt="Thịt càng cua Cà Mau hấp chắc, trắng ngọt" loading="lazy" />
-          <h3>Cua thịt</h3>
-          <div class="size">Size 2–3 con/kg</div>
-          <div class="price">410.000đ <small>/kg</small></div>
-          <ul>
-            <li>Cua đực, càng to</li>
-            <li>Thịt chắc, ngọt</li>
-            <li>Hợp hấp bia, rang me</li>
-          </ul>
-          <a class="btn btn-outline js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="Cua thịt 2–3 con/kg">Đặt qua Zalo</a>
-        </div>
-
-        <div class="price-card featured">
-          <span class="tag">Bán chạy nhất</span>
-          <img class="photo" width="750" height="1000" src="images/cua-gach.jpg" alt="Cua gạch Cà Mau với gạch vàng béo" loading="lazy" />
-          <h3>Cua gạch</h3>
-          <div class="size">Size 2–3 con/kg</div>
-          <div class="price">550.000đ <small>/kg</small></div>
-          <ul>
-            <li>Cua cái, gạch vàng</li>
-            <li>Béo ngậy, thơm</li>
-            <li>Hợp nấu cháo, hấp</li>
-          </ul>
-          <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="Cua gạch 2–3 con/kg"><span class="zalo-icon">Zalo</span>Đặt ngay</a>
-        </div>
-
-      </div>
-
-      <p class="price-note">🎁 Miễn phí giao hàng nội thành cho đơn từ 3kg · Có hộp quà biếu Tết theo yêu cầu</p>
-    </div>
-  </section>
-
-  <!-- QUY TRÌNH ĐẶT HÀNG -->
-  <section>
-    <div class="container center">
-      <span class="eyebrow">Đặt hàng dễ dàng</span>
-      <h2>Chỉ 4 bước để có cua ngon</h2>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Nhắn Zalo</h3><p>Gửi tin nhắn loại cua & số lượng bạn cần.</p></div>
-        <div class="step"><div class="num">2</div><h3>Xác nhận đơn</h3><p>Báo giá trong ngày, chốt thời gian giao.</p></div>
-        <div class="step"><div class="num">3</div><h3>Đóng gói & giao</h3><p>Cua tươi được đóng thùng, giao nhanh.</p></div>
-        <div class="step"><div class="num">4</div><h3>Nhận & thanh toán</h3><p>Kiểm tra cua rồi mới trả tiền (COD).</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HỎI ĐÁP -->
-  <section id="hoi-dap" class="faq">
-    <div class="container">
-      <div class="center">
-        <span class="eyebrow">Hỏi đáp</span>
-        <h2>Câu hỏi thường gặp</h2>
-      </div>
-      <div class="faq-list">
-        <details open>
+    <!-- HỎI ĐÁP -->
+    <section id="hoi-dap" class="faq">
+      <div class="wrap faq-grid">
+        <h2>Câu hỏi khách hay hỏi</h2>
+        <div class="faq-list">
+          <details open>
           <summary>Giao hàng mất bao lâu? Cua có chết không?</summary>
           <p>Nội thành TP.HCM và các tỉnh miền Tây: 12–24h. Hà Nội và các tỉnh khác: 24–48h. Cua Cà Mau sống được 3–5 ngày khi ở nơi thoáng mát; cua không sống khi nhận hàng sẽ được hoàn hàng.</p>
         </details>
-        <details>
+          <details>
           <summary>Làm sao để bảo quản cua khi nhận?</summary>
           <p>Để nguyên dây buộc, đặt cua nơi thoáng mát hoặc ngăn mát tủ lạnh (8–10°C), phủ khăn ẩm. Không ngâm cua trong nước ngọt. Nên chế biến trong 2–3 ngày để ngon nhất.</p>
         </details>
-        <details>
+          <details>
           <summary>Dây buộc có bị tính vào cân không?</summary>
           <p>Chúng tôi dùng dây lác nhẹ và cân trừ dây rõ ràng. Bạn có thể yêu cầu quay video khi cân hàng.</p>
         </details>
-        <details>
+          <details>
           <summary>Có nhận đơn số lượng lớn, làm quà biếu không?</summary>
           <p>Có. Chúng tôi nhận đơn cho nhà hàng, quán ăn, đơn quà biếu công ty với giá sỉ ưu đãi. Liên hệ Zalo để được tư vấn.</p>
         </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section>
-    <div class="container">
-      <div class="cta-box">
-        <h2>Thèm cua Cà Mau? Nhắn ngay cho chúng tôi!</h2>
-        <p>Tư vấn miễn phí · Báo giá trong ngày · Giao tận nhà toàn quốc</p>
-        <div class="cta-actions">
-          <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-icon">Zalo</span>Chat Zalo ngay</a>
-          <a class="btn btn-outline js-phone" href="tel:0969936385">📞 Gọi <span class="js-phone-text">0969 936 385</span></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- KẾT TRANG -->
+    <section class="closing">
+      <div class="wrap">
+        <h2>Cần cua cho bữa cơm cuối tuần hay làm quà Tết?</h2>
+        <p>Gọi hoặc nhắn Zalo, shop tư vấn loại cua, size và báo giá trong ngày.</p>
+        <a class="phone-big js-phone" href="tel:0969936385"><span class="js-phone-text">0969 936 385</span></a>
+        <div class="closing-actions">
+          <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-mark">Zalo</span>Nhắn Zalo đặt cua</a>
+          <a class="btn btn-line js-phone" href="tel:0969936385">Gọi điện</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <img src="images/logo.svg" alt="Logo Trung Crabs – Cua Cà Mau" width="110" height="110" style="margin:0 auto 14px" loading="lazy" />
-      <p><strong>Trung Crabs</strong> · Cua Cà Mau chính gốc · <address style="display:inline;font-style:normal">Năm Căn, Cà Mau, Việt Nam</address></p>
-      <p>Hotline/Zalo: <a class="js-phone" href="tel:0969936385"><span class="js-phone-text">0969 936 385</span></a></p>
-      <p style="margin-top:8px;font-size:14px">© 2026 Trung Crabs. Đặc sản Đất Mũi.</p>
+    <div class="wrap footer-inner">
+      <img src="images/logo.svg" alt="Logo Trung Crabs – Cua Cà Mau" width="64" height="64" loading="lazy" />
+      <div>
+        <p><strong>Trung Crabs</strong>, cua Cà Mau chính gốc</p>
+        <address>Năm Căn, Cà Mau, Việt Nam. Zalo và điện thoại: <a class="js-phone" href="tel:0969936385"><span class="js-phone-text">0969 936 385</span></a></address>
+        <p>© 2026 Trung Crabs</p>
+      </div>
     </div>
   </footer>
 
-  <!-- Popup sticker ưu đãi -->
+  <!-- Sticker ưu đãi -->
   <aside class="promo" id="promo" aria-label="Ưu đãi miễn phí giao hàng" aria-hidden="true">
     <button type="button" class="promo-close" aria-label="Đóng ưu đãi">×</button>
     <a class="promo-link js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="ưu đãi miễn phí giao hàng (đơn từ 3kg)">
       <span class="deal-top">🎁 ĐƠN TỪ 3KG</span>
       <span class="deal-mid">MIỄN PHÍ</span>
       <span class="deal-big"><b>SHIP</b></span>
-      <span class="deal-cta">Mua hàng ngay ›</span>
+      <span class="deal-cta">Mua hàng ngay</span>
     </a>
   </aside>
 
