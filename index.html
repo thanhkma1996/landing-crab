@@ -394,8 +394,8 @@
     .how li::before { content: counter(how) ". "; font-weight: 700; color: var(--mud); }
     .how li strong { color: var(--ink); font-weight: 600; }
     @media (max-width: 760px) {
-      .price-row { grid-template-columns: 112px 1fr; gap: 16px 18px; }
-      .price-row img { width: 112px; }
+      .price-row { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 28px; }
+      .price-row img { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; }
       .price-row h3 { font-size: 24px; }
       .price-buy { grid-column: 1 / -1; text-align: left; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
       .price-buy .btn { justify-content: center; }
