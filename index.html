@@ -92,8 +92,13 @@
     .hero-stats strong { display: block; font-size: 26px; color: var(--sea-dark); }
     .hero-stats small { color: var(--muted); font-size: 14px; }
     .hero-art {
-      background: #fff; border-radius: 32px; padding: 36px; box-shadow: var(--shadow);
+      background: #fff; border-radius: 32px; padding: 12px; box-shadow: var(--shadow);
       position: relative;
+    }
+    .hero-art img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+    .hero-caption {
+      position: absolute; left: 28px; bottom: 28px; background: rgba(255,255,255,.92);
+      padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--sea-dark);
     }
     .hero-badge {
       position: absolute; top: -14px; right: 24px;
@@ -124,7 +129,12 @@
     /* Nguồn gốc */
     .origin { background: var(--sand); }
     .origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    .origin-map { background: #fff; border-radius: 28px; padding: 28px; box-shadow: var(--shadow); }
+    .origin-photo { background: #fff; border-radius: 28px; padding: 12px; box-shadow: var(--shadow); position: relative; }
+    .origin-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
+    .origin-photo .pin {
+      position: absolute; top: 28px; left: 28px; background: #fff; color: var(--sea-dark);
+      font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; box-shadow: var(--shadow);
+    }
     .timeline { list-style: none; margin-top: 28px; }
     .timeline li { position: relative; padding-left: 40px; padding-bottom: 22px; }
     .timeline li::before {
@@ -167,7 +177,10 @@
       background: var(--coral); color: #fff; font-size: 13px; font-weight: 600;
       padding: 6px 14px; border-radius: 999px; white-space: nowrap;
     }
-    .price-card .emoji { font-size: 44px; margin-bottom: 6px; }
+    .price-card .photo {
+      width: calc(100% + 56px); margin: -32px -28px 20px; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 22px 22px 0 0;
+    }
     .price-card h3 { font-size: 22px; }
     .price-card .size { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
     .price { font-size: 34px; font-weight: 700; color: var(--sea-dark); }
@@ -180,6 +193,44 @@
     @media (max-width: 900px) {
       .price-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
       .price-card.featured { transform: none; }
+    }
+
+    /* Hình ảnh thực tế */
+    .gallery-wrap { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 20px; margin-top: 44px; align-items: stretch; }
+    .video-box {
+      position: relative; border-radius: 22px; overflow: hidden; background: #000; box-shadow: var(--shadow);
+    }
+    .video-box video { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 9 / 16; }
+    .video-box .label {
+      position: absolute; top: 14px; left: 14px; background: var(--coral); color: #fff;
+      font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; pointer-events: none;
+    }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 14px; }
+    .gallery button {
+      border: 0; padding: 0; cursor: zoom-in; border-radius: 18px; overflow: hidden; position: relative;
+      background: var(--sand); box-shadow: var(--shadow);
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; aspect-ratio: 1 / 1; }
+    .gallery button:hover img { transform: scale(1.05); }
+    .gallery figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; text-align: left;
+      color: #fff; font-size: 14px; font-weight: 600; font-family: inherit;
+      background: linear-gradient(transparent, rgba(0,0,0,.55));
+    }
+    @media (max-width: 860px) {
+      .gallery-wrap { grid-template-columns: 1fr; }
+      .video-box { max-width: 360px; width: 100%; margin: 0 auto; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200; background: rgba(30, 28, 25, .88);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 16px; }
+    .lightbox button {
+      position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%;
+      border: 0; background: #fff; font-size: 24px; cursor: pointer; color: var(--text);
     }
 
     /* Quy trình */
@@ -247,6 +298,7 @@
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#nguon-goc">Nguồn gốc</a>
         <a href="#chat-luong">Chất lượng</a>
+        <a href="#hinh-anh">Hình ảnh</a>
         <a href="#bang-gia">Bảng giá</a>
         <a href="#hoi-dap">Hỏi đáp</a>
       </nav>
@@ -274,30 +326,8 @@
 
       <div class="hero-art">
         <div class="hero-badge">Giao tươi 24–48h</div>
-        <!-- Minh hoạ con cua (thay bằng ảnh thật: <img src="cua.jpg" alt="Cua Cà Mau">) -->
-        <svg viewBox="0 0 300 240" role="img" aria-label="Minh hoạ con cua Cà Mau">
-          <ellipse cx="150" cy="215" rx="110" ry="14" fill="#e4f0ef" />
-          <!-- chân -->
-          <g stroke="#d9735a" stroke-width="9" stroke-linecap="round" fill="none">
-            <path d="M95 150 L55 165 L40 195" /><path d="M100 162 L65 185 L58 210" /><path d="M110 170 L88 198 L86 218" />
-            <path d="M205 150 L245 165 L260 195" /><path d="M200 162 L235 185 L242 210" /><path d="M190 170 L212 198 L214 218" />
-          </g>
-          <!-- càng -->
-          <g fill="#e8846b">
-            <path d="M100 120 Q70 95 62 70" stroke="#d9735a" stroke-width="12" stroke-linecap="round" fill="none" />
-            <path d="M200 120 Q230 95 238 70" stroke="#d9735a" stroke-width="12" stroke-linecap="round" fill="none" />
-            <path d="M40 62 Q45 30 70 34 Q88 38 80 62 Q72 52 62 56 Q60 72 40 62Z" />
-            <path d="M260 62 Q255 30 230 34 Q212 38 220 62 Q228 52 238 56 Q240 72 260 62Z" />
-          </g>
-          <!-- thân -->
-          <ellipse cx="150" cy="140" rx="70" ry="46" fill="#e8846b" />
-          <ellipse cx="150" cy="132" rx="52" ry="28" fill="#f2a58f" opacity=".55" />
-          <!-- mắt -->
-          <g stroke="#d9735a" stroke-width="5" stroke-linecap="round"><path d="M132 100 L128 84" /><path d="M168 100 L172 84" /></g>
-          <circle cx="127" cy="80" r="8" fill="#fff" /><circle cx="173" cy="80" r="8" fill="#fff" />
-          <circle cx="128" cy="81" r="4" fill="#3b3a36" /><circle cx="172" cy="81" r="4" fill="#3b3a36" />
-          <path d="M138 150 Q150 160 162 150" stroke="#b9583f" stroke-width="4" fill="none" stroke-linecap="round" />
-        </svg>
+        <img src="images/cua-song.jpg" alt="Cua Cà Mau tươi sống vừa vớt khỏi bể" width="900" height="1200" fetchpriority="high" />
+        <span class="hero-caption">🦀 Cua vừa vớt lên – còn khoẻ, bò nhanh</span>
       </div>
     </div>
   </section>
@@ -331,28 +361,9 @@
   <!-- NGUỒN GỐC -->
   <section id="nguon-goc" class="origin">
     <div class="container origin-grid">
-      <div class="origin-map">
-        <!-- Minh hoạ vùng nuôi -->
-        <svg viewBox="0 0 400 300" role="img" aria-label="Minh hoạ rừng ngập mặn Cà Mau">
-          <rect width="400" height="300" rx="20" fill="#e4f0ef" />
-          <path d="M0 210 Q100 190 200 215 T400 205 V300 H0Z" fill="#c9e2e0" />
-          <path d="M0 240 Q120 225 220 245 T400 238 V300 H0Z" fill="#a9d0cd" />
-          <g fill="#7fae8a">
-            <circle cx="70" cy="140" r="38" /><circle cx="110" cy="125" r="44" /><circle cx="150" cy="150" r="32" />
-            <circle cx="270" cy="135" r="40" /><circle cx="315" cy="150" r="34" /><circle cx="345" cy="130" r="30" />
-          </g>
-          <g stroke="#8a6a4f" stroke-width="5" fill="none" stroke-linecap="round">
-            <path d="M90 170 L80 215 M90 170 L100 215 M110 165 L110 215" />
-            <path d="M290 170 L280 212 M290 170 L302 212 M320 175 L322 212" />
-          </g>
-          <circle cx="330" cy="55" r="26" fill="#fbe7e0" />
-          <g transform="translate(185 225)" fill="#e8846b">
-            <ellipse cx="0" cy="0" rx="16" ry="10" />
-            <circle cx="-20" cy="-10" r="6" /><circle cx="20" cy="-10" r="6" />
-          </g>
-          <rect x="20" y="20" width="168" height="36" rx="18" fill="#fff" />
-          <text x="104" y="44" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="15" font-weight="600" fill="#3f7574">📍 Năm Căn – Ngọc Hiển</text>
-        </svg>
+      <div class="origin-photo">
+        <img src="images/thung-cua.jpg" alt="Thùng cua Cà Mau đã buộc dây, sẵn sàng giao" width="900" height="1200" loading="lazy" />
+        <span class="pin">📍 Năm Căn – Ngọc Hiển, Cà Mau</span>
       </div>
       <div>
         <span class="eyebrow">Nguồn gốc</span>
@@ -383,6 +394,34 @@
     </div>
   </section>
 
+  <!-- HÌNH ẢNH THỰC TẾ -->
+  <section id="hinh-anh">
+    <div class="container center">
+      <span class="eyebrow">Hình ảnh thực tế</span>
+      <h2>Cua thật – hàng thật – không chỉnh sửa</h2>
+      <p class="lead">Hình ảnh và video được chụp trực tiếp khi tuyển chọn, đóng thùng và chế biến cua.</p>
+      <div class="gallery-wrap">
+        <div class="video-box">
+          <video src="video/cua-ca-mau.mp4" poster="video/poster.jpg" controls muted playsinline loop preload="metadata"></video>
+          <span class="label">▶ Video thực tế</span>
+        </div>
+        <div class="gallery">
+          <button type="button" data-full="images/cua-trong-thung.jpg"><img src="images/cua-trong-thung.jpg" alt="Cua Cà Mau càng to trong thùng xốp" loading="lazy" /><figcaption>Càng to, chắc tay</figcaption></button>
+          <button type="button" data-full="images/cua-dong-thung.jpg"><img src="images/cua-dong-thung.jpg" alt="Cua được buộc dây cẩn thận trước khi đóng thùng" loading="lazy" /><figcaption>Buộc dây cẩn thận</figcaption></button>
+          <button type="button" data-full="images/thung-cua.jpg"><img src="images/thung-cua.jpg" alt="Thùng cua đã xếp sẵn để giao" loading="lazy" /><figcaption>Xếp thùng giao đi</figcaption></button>
+          <button type="button" data-full="images/cua-gach.jpg"><img src="images/cua-gach.jpg" alt="Cua gạch vàng sau khi hấp" loading="lazy" /><figcaption>Gạch vàng béo ngậy</figcaption></button>
+          <button type="button" data-full="images/cua-gach-son.jpg"><img src="images/cua-gach-son.jpg" alt="Cua gạch son đỏ đầy mai" loading="lazy" /><figcaption>Gạch son đỏ au</figcaption></button>
+          <button type="button" data-full="images/cang-cua-hap.jpg"><img src="images/cang-cua-hap.jpg" alt="Càng cua hấp thịt trắng chắc" loading="lazy" /><figcaption>Thịt càng trắng ngọt</figcaption></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+    <button type="button" aria-label="Đóng">×</button>
+    <img alt="" />
+  </div>
+
   <!-- BẢNG GIÁ -->
   <section id="bang-gia" class="pricing">
     <div class="container center">
@@ -392,7 +431,7 @@
 
       <div class="price-grid">
         <div class="price-card">
-          <div class="emoji">🦀</div>
+          <img class="photo" src="images/thit-cang.jpg" alt="Thịt càng cua Cà Mau hấp chắc, trắng ngọt" loading="lazy" />
           <h3>Cua thịt</h3>
           <div class="size">Size 3–4 con/kg</div>
           <div class="price">380.000đ <small>/kg</small></div>
@@ -406,7 +445,7 @@
 
         <div class="price-card featured">
           <span class="tag">Bán chạy nhất</span>
-          <div class="emoji">🦀</div>
+          <img class="photo" src="images/cua-gach.jpg" alt="Cua gạch Cà Mau với gạch vàng béo" loading="lazy" />
           <h3>Cua gạch</h3>
           <div class="size">Size 3–4 con/kg</div>
           <div class="price">480.000đ <small>/kg</small></div>
@@ -419,7 +458,7 @@
         </div>
 
         <div class="price-card">
-          <div class="emoji">👑</div>
+          <img class="photo" src="images/cua-gach-son.jpg" alt="Cua gạch son Cà Mau gạch đỏ đầy mai" loading="lazy" />
           <h3>Cua gạch son</h3>
           <div class="size">Size 2–3 con/kg (loại 1)</div>
           <div class="price">620.000đ <small>/kg</small></div>
@@ -524,6 +563,15 @@
     });
     document.querySelectorAll(".js-phone").forEach(a => a.href = "tel:" + PHONE);
     document.querySelectorAll(".js-phone-text").forEach(s => s.textContent = PHONE_DISPLAY);
+
+    // Xem ảnh lớn
+    const lb = document.getElementById("lightbox");
+    const lbImg = lb.querySelector("img");
+    document.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => {
+      lbImg.src = b.dataset.full; lbImg.alt = b.querySelector("img").alt; lb.classList.add("open");
+    }));
+    lb.addEventListener("click", e => { if (e.target !== lbImg) lb.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
   </script>
 </body>
 </html>
