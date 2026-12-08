@@ -206,7 +206,7 @@
   <link rel="apple-touch-icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
     /* Trung Crabs – bảng màu lấy từ con cua: mai cua sống, cua hấp, gạch vàng, thùng xốp */
     :root {
@@ -221,21 +221,22 @@
       --muted: #586352;
       --rule: #D6DCD0;
       --zalo: #0068FF;
-      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --display: "Barlow", system-ui, sans-serif;
+      --poster: "Barlow Condensed", "Arial Narrow", sans-serif;
       --body: "Barlow", system-ui, sans-serif;
       --hand: "Patrick Hand", "Comic Sans MS", cursive;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--body); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--foam); }
+    body { font-family: var(--body); font-size: 19px; line-height: 1.65; color: var(--ink); background: var(--foam); }
     img, svg, video { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--roe); outline-offset: 3px; border-radius: 4px; }
     .wrap { width: min(1160px, 90%); margin-inline: auto; }
     main > section { padding: clamp(64px, 9vw, 112px) 0; }
-    h1, h2, h3 { font-family: var(--display); color: var(--mud); font-weight: 700; letter-spacing: -.005em; }
-    h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; max-width: 24ch; text-wrap: balance; }
-    h3 { font-size: 24px; line-height: 1.15; font-weight: 600; }
+    h1, h2, h3 { font-family: var(--display); color: var(--mud); font-weight: 700; letter-spacing: -.015em; }
+    h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; max-width: 24ch; text-wrap: balance; }
+    h3 { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.005em; }
     .intro { color: var(--muted); max-width: 60ch; margin-top: 16px; }
 
     /* Nút */
@@ -251,7 +252,7 @@
     .zalo-mark { background: #fff; color: var(--zalo); font-weight: 700; font-size: 11px; line-height: 1; border-radius: 4px; padding: 4px 5px; }
 
     /* Thanh thông báo */
-    .announce { background: var(--mud); color: #E6EADF; font-size: 15px; height: 40px; overflow: hidden; display: flex; align-items: center; }
+    .announce { background: var(--mud); color: #E6EADF; font-size: 16px; height: 40px; overflow: hidden; display: flex; align-items: center; }
     .announce-track { display: flex; width: max-content; animation: announce-run 40s linear infinite; }
     .announce:hover .announce-track, .announce:focus-within .announce-track { animation-play-state: paused; }
     .announce-group { display: flex; align-items: center; gap: 44px; padding-right: 44px; white-space: nowrap; }
@@ -265,21 +266,20 @@
     .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
     .logo { display: flex; align-items: center; gap: 10px; }
     .logo img { width: 42px; height: 42px; }
-    .brand { font-family: var(--display); font-size: 27px; font-weight: 700; color: var(--mud); letter-spacing: .005em; }
+    .brand { font-family: var(--display); font-size: 24px; font-weight: 800; color: var(--mud); letter-spacing: .005em; }
     .brand span { color: var(--cooked); }
     .nav-links { display: flex; gap: 26px; font-size: 16px; font-weight: 500; color: var(--muted); }
     .nav-links a:hover { color: var(--mud); }
-    .nav .btn { padding: 9px 16px; font-size: 15px; }
     @media (max-width: 900px) { .nav-links { display: none; } }
 
     /* Hero */
     .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(72px, 9vw, 104px); }
     .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
-    .hero h1 { font-size: clamp(48px, 7.2vw, 94px); line-height: .94; max-width: 11ch; }
-    .lede { font-size: 20px; color: var(--muted); max-width: 42ch; margin: 22px 0 30px; }
+    .hero h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: 1.06; max-width: 13ch; }
+    .lede { font-size: 21px; color: var(--muted); max-width: 42ch; margin: 22px 0 30px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .facts { list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 32px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); line-height: 1.4; }
-    .facts strong { display: block; font-size: 17px; color: var(--mud); font-weight: 600; }
+    .facts { list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 32px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 17px; color: var(--muted); line-height: 1.4; }
+    .facts strong { display: block; font-size: 19px; color: var(--mud); font-weight: 600; }
     .hero-photo { position: relative; justify-self: end; width: 100%; max-width: 500px; padding-bottom: 72px; }
     .hero-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; border-radius: 6px; }
 
@@ -312,12 +312,12 @@
     .origin-text p { color: var(--muted); max-width: 52ch; }
     .origin-text h2 + p { margin-top: 18px; }
     .origin figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-    .origin figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .origin figcaption { font-size: 16px; color: var(--muted); margin-top: 8px; }
     .route { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 64px; border-top: 2px solid var(--mud); }
     .route li { counter-increment: step; padding-top: 18px; }
-    .route li::before { content: counter(step); display: block; font-family: var(--display); font-size: 46px; font-weight: 700; line-height: 1; color: var(--cooked); margin-bottom: 10px; }
-    .route h3 { font-size: 22px; }
-    .route p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+    .route li::before { content: counter(step); display: block; font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1; color: var(--cooked); margin-bottom: 10px; }
+    .route h3 { font-size: 21px; }
+    .route p { color: var(--muted); font-size: 17px; margin-top: 6px; }
     @media (max-width: 900px) { .origin-grid { grid-template-columns: 1fr; } .route { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .route { grid-template-columns: 1fr; gap: 8px; } }
 
@@ -337,7 +337,7 @@
     .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .gallery figcaption {
       position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; text-align: left;
-      color: #fff; font-family: var(--body); font-size: 15px; font-weight: 500;
+      color: #fff; font-family: var(--body); font-size: 16px; font-weight: 600;
       background: linear-gradient(transparent, rgba(20, 26, 16, .7));
     }
     @media (max-width: 900px) {
@@ -376,26 +376,26 @@
     .price-list { margin-top: 40px; border-bottom: 1px solid var(--rule); }
     .price-row { display: grid; grid-template-columns: 200px 1fr auto; gap: 32px; align-items: center; padding: 28px 0; border-top: 1px solid var(--rule); }
     .price-row img { width: 200px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-    .price-row h3 { font-size: 32px; }
+    .price-row h3 { font-size: 28px; }
     .price-row .size { color: var(--muted); margin-top: 2px; }
     .price-row .use { margin-top: 8px; max-width: 40ch; }
     .price-buy { text-align: right; }
-    .price-tag { font-family: var(--display); font-size: 48px; font-weight: 700; line-height: 1; color: var(--cooked); white-space: nowrap; }
+    .price-tag { font-family: var(--display); font-size: 42px; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: var(--cooked); white-space: nowrap; }
     .price-tag small { font-size: 22px; color: var(--muted); font-weight: 600; }
     .price-buy .btn { margin-top: 14px; }
     .price-note { margin-top: 18px; color: var(--muted); max-width: 62ch; }
     .how { margin-top: 64px; }
     .how ol { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 18px; }
-    .how li { counter-increment: how; font-size: 16px; color: var(--muted); }
+    .how li { counter-increment: how; font-size: 17px; color: var(--muted); }
     .how li::before { content: counter(how) ". "; font-weight: 700; color: var(--mud); }
     .how li strong { color: var(--ink); font-weight: 600; }
     @media (max-width: 760px) {
       .price-row { grid-template-columns: 112px 1fr; gap: 16px 18px; }
       .price-row img { width: 112px; }
-      .price-row h3 { font-size: 26px; }
+      .price-row h3 { font-size: 24px; }
       .price-buy { grid-column: 1 / -1; text-align: left; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
       .price-buy .btn { justify-content: center; }
-      .price-tag { font-size: 40px; }
+      .price-tag { font-size: 36px; }
       .price-buy .btn { margin-top: 0; }
       .how ol { grid-template-columns: 1fr 1fr; }
     }
@@ -406,7 +406,7 @@
     .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 64px); }
     .faq-list { border-bottom: 1px solid var(--rule); }
     details { border-top: 1px solid var(--rule); padding: 18px 0; }
-    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 19px; }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 20px; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "+"; color: var(--cooked); font-size: 24px; line-height: 1; }
     details[open] summary::after { content: "–"; }
@@ -417,13 +417,13 @@
     .closing { background: var(--mud); color: #DDE3D6; }
     .closing h2 { color: #fff; }
     .closing p { max-width: 50ch; margin-top: 14px; }
-    .phone-big { display: inline-block; font-family: var(--display); font-weight: 700; font-size: clamp(52px, 8.5vw, 104px); line-height: 1; color: var(--roe); margin: 28px 0 28px; }
+    .phone-big { display: inline-block; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; font-size: clamp(40px, 7vw, 84px); line-height: 1; color: var(--roe); margin: 28px 0 28px; }
     .phone-big:hover { color: #FFD15C; }
     .closing .btn-line { border-color: #DDE3D6; color: #fff; }
     .closing .btn-line:hover { background: #fff; color: var(--mud); }
     .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    footer { padding: 32px 0 40px; font-size: 15px; color: var(--muted); }
+    footer { padding: 32px 0 40px; font-size: 16px; color: var(--muted); }
     .footer-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .footer-inner img { width: 64px; height: 64px; }
     footer address { font-style: normal; }
@@ -444,7 +444,7 @@
     /* Sticker ưu đãi góc trái dưới */
     .promo { position: fixed; left: 16px; bottom: 16px; z-index: 99; opacity: 0; visibility: hidden; transform: translateY(20px) scale(.9); transition: opacity .35s, transform .35s cubic-bezier(.2, 1.4, .4, 1), visibility .35s; }
     .promo.show { opacity: 1; visibility: visible; transform: none; }
-    .promo-link { display: flex; flex-direction: column; align-items: center; width: 150px; padding: 6px 4px 2px; font-family: var(--display); line-height: 1; filter: drop-shadow(0 8px 14px rgba(120, 20, 10, .28)); animation: deal-pulse 2.6s ease-in-out infinite; }
+    .promo-link { display: flex; flex-direction: column; align-items: center; width: 150px; padding: 6px 4px 2px; font-family: var(--poster); line-height: 1; filter: drop-shadow(0 8px 14px rgba(120, 20, 10, .28)); animation: deal-pulse 2.6s ease-in-out infinite; }
     .deal-top { transform: rotate(-6deg); background: linear-gradient(180deg, #F0413A, #C4161C); color: #fff; font-weight: 800; font-size: 16px; letter-spacing: .02em; white-space: nowrap; padding: 6px 12px 7px; border-radius: 6px; border: 2px solid #FFD23F; box-shadow: 0 3px 0 #7D0C10; }
     .deal-mid { transform: rotate(-6deg); margin-top: 6px; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: .02em; -webkit-text-stroke: 5px #C4161C; paint-order: stroke fill; white-space: nowrap; text-shadow: 0 3px 0 #7D0C10; }
     .deal-big { transform: rotate(-6deg); margin-top: -2px; white-space: nowrap; font-weight: 800; color: #FFD23F; -webkit-text-stroke: 6px #C4161C; paint-order: stroke fill; text-shadow: 0 4px 0 #7D0C10, 0 6px 0 #5E080B; }
@@ -503,7 +503,6 @@
         <a href="#bang-gia">Bảng giá</a>
         <a href="#hoi-dap">Hỏi đáp</a>
       </nav>
-      <a class="btn btn-zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener"><span class="zalo-mark">Zalo</span>Đặt cua</a>
     </div>
   </header>
 
