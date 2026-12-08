@@ -492,6 +492,15 @@
       border: 2px solid #0068ff; animation: ping 1.8s ease-out infinite;
     }
     .float-btn.phone { background: var(--coral); font-size: 24px; }
+    .float-btn.to-top {
+      width: 48px; height: 48px; margin-left: 6px; border: 0; cursor: pointer;
+      background: #fff; color: var(--sea-dark); border: 2px solid var(--sea);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity .25s, transform .25s, visibility .25s, background .2s;
+    }
+    .float-btn.to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .float-btn.to-top:hover { background: var(--sea-soft); }
+    .float-btn.to-top svg { width: 22px; height: 22px; }
     @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .float-btn.zalo::before { animation: none; } html { scroll-behavior: auto; } }
   </style>
@@ -737,6 +746,9 @@
 
   <!-- Nút liên hệ nổi -->
   <div class="float-contact">
+    <button type="button" class="float-btn to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
     <a class="float-btn phone js-phone" href="tel:0969936385" aria-label="Gọi điện">📞</a>
     <a class="float-btn zalo js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
   </div>
@@ -759,6 +771,13 @@
     });
     document.querySelectorAll(".js-phone").forEach(a => a.href = "tel:" + PHONE);
     document.querySelectorAll(".js-phone-text").forEach(s => s.textContent = PHONE_DISPLAY);
+
+    // Nút lên đầu trang
+    const toTop = document.querySelector(".to-top");
+    const toggleTop = () => toTop.classList.toggle("show", window.scrollY > 600);
+    window.addEventListener("scroll", toggleTop, { passive: true });
+    toggleTop();
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     // Xem ảnh lớn
     const lb = document.getElementById("lightbox");
