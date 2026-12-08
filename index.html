@@ -364,7 +364,9 @@
     .reviews-viewport { overflow: hidden; }
     .reviews-track { display: flex; gap: var(--gap); transition: transform .6s ease; }
     .review-card { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); background: var(--paper); border-top: 3px solid var(--shell); padding: 24px 22px; display: flex; flex-direction: column; }
-    .review-stars { color: var(--roe); letter-spacing: 2px; }
+    .review-stars { position: relative; display: inline-block; align-self: flex-start; width: max-content; font-size: 20px; line-height: 1; letter-spacing: 3px; color: var(--rule); }
+    .review-stars::before { content: "★★★★★"; }
+    .review-stars::after { content: "★★★★★"; position: absolute; inset: 0 auto 0 0; width: calc(var(--r, 5) / 5 * 100%); overflow: hidden; white-space: nowrap; color: var(--roe); }
     .review-card blockquote { margin: 10px 0 18px; flex: 1; }
     .review-author { display: flex; align-items: center; gap: 12px; }
     .review-avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--foam); color: var(--shell); font-weight: 700; }
@@ -425,12 +427,14 @@
     /* Kết trang */
     .closing { background: var(--mud); color: #DDE3D6; }
     .closing h2 { color: #fff; }
-    .closing p { max-width: 50ch; margin-top: 14px; }
+    .closing { text-align: center; }
+    .closing h2 { max-width: 22ch; margin-inline: auto; }
+    .closing p { max-width: 50ch; margin: 14px auto 0; }
     .phone-big { display: inline-block; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; font-size: clamp(40px, 7vw, 84px); line-height: 1; color: var(--roe); margin: 28px 0 28px; }
     .phone-big:hover { color: #FFD15C; }
     .closing .btn-line { border-color: #DDE3D6; color: #fff; }
     .closing .btn-line:hover { background: #fff; color: var(--mud); }
-    .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
     footer { padding: 32px 0 40px; font-size: 16px; color: var(--muted); }
     .footer-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
@@ -634,32 +638,32 @@
           <div class="reviews-viewport">
             <div class="reviews-track">
           <article class="review-card" data-sample>
-            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <div class="review-stars" style="--r: 5" role="img" aria-label="5 trên 5 sao"></div>
             <blockquote>Cua đến nơi còn khoẻ, bò nhanh. Thịt chắc, ngọt, cả nhà ăn rất khen.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">H</span><div><strong>Khách hàng mẫu 1</strong><small>TP.HCM</small></div></div>
           </article>
           <article class="review-card" data-sample>
-            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <div class="review-stars" style="--r: 5" role="img" aria-label="5 trên 5 sao"></div>
             <blockquote>Giao ra Hà Nội mà cua vẫn sống hết. Cân đủ, dây buộc nhẹ, sẽ ủng hộ tiếp.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">L</span><div><strong>Khách hàng mẫu 2</strong><small>Hà Nội</small></div></div>
           </article>
           <article class="review-card" data-sample>
-            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <div class="review-stars" style="--r: 5" role="img" aria-label="5 trên 5 sao"></div>
             <blockquote>Cua gạch đầy mai, gạch vàng béo. Shop tư vấn nhiệt tình qua Zalo.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">T</span><div><strong>Khách hàng mẫu 3</strong><small>Cần Thơ</small></div></div>
           </article>
           <article class="review-card" data-sample>
-            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <div class="review-stars" style="--r: 5" role="img" aria-label="5 trên 5 sao"></div>
             <blockquote>Đặt làm quà biếu, đóng thùng cẩn thận. Người nhận rất ưng.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Khách hàng mẫu 4</strong><small>Đà Nẵng</small></div></div>
           </article>
           <article class="review-card" data-sample>
-            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <div class="review-stars" style="--r: 5" role="img" aria-label="5 trên 5 sao"></div>
             <blockquote>Được mở thùng kiểm tra rồi mới trả tiền nên rất yên tâm.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">N</span><div><strong>Khách hàng mẫu 5</strong><small>Bình Dương</small></div></div>
           </article>
           <article class="review-card" data-sample>
-            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <div class="review-stars" style="--r: 5" role="img" aria-label="5 trên 5 sao"></div>
             <blockquote>Hấp bia ăn ngọt thịt, càng to. Giá hợp lý so với chất lượng.</blockquote>
             <div class="review-author"><span class="review-avatar" aria-hidden="true">P</span><div><strong>Khách hàng mẫu 6</strong><small>Vũng Tàu</small></div></div>
           </article>
