@@ -278,8 +278,11 @@
     .hero h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: 1.06; max-width: 13ch; }
     .lede { font-size: 21px; color: var(--muted); max-width: 42ch; margin: 22px 0 30px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .facts { list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 32px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 17px; color: var(--muted); line-height: 1.4; }
+    .facts { list-style: none; display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 17px; color: var(--muted); line-height: 1.4; }
     .facts strong { display: block; font-size: 19px; color: var(--mud); font-weight: 600; }
+    .facts li { display: flex; align-items: flex-start; gap: 12px; }
+    .fact-icon { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--paper); border: 1px solid var(--rule); color: var(--shell); display: grid; place-items: center; margin-top: 2px; }
+    .fact-icon svg { width: 22px; height: 22px; }
     .hero-photo { position: relative; justify-self: end; width: 100%; max-width: 500px; padding-bottom: 72px; }
     .hero-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; border-radius: 6px; }
 
@@ -303,7 +306,6 @@
       .hero-photo { justify-self: center; max-width: 460px; padding-bottom: 0; }
       .board { position: relative; left: auto; bottom: auto; margin: -56px auto 0; width: min(290px, 86%); }
     }
-    @media (max-width: 560px) { .facts { grid-template-columns: 1fr; gap: 12px; } }
 
     /* Nguồn gốc */
     .origin { background: var(--paper); }
@@ -479,14 +481,14 @@
       <div class="announce-group">
         <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
         <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong>, cua gạch <strong>550k/kg</strong>, size 2–3 con một ký</span>
-        <span class="announce-item">✅ Cua không sống khi nhận thì hoàn hàng</span>
+        <span class="announce-item">✅ Bao cua sống tới tay, có gì không ưng shop hoàn hàng</span>
         <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn có giá sỉ</span>
         <a class="announce-cta js-zalo" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay</a>
       </div>
       <div class="announce-group" aria-hidden="true">
         <span class="announce-item">🎄 <strong>Khuyến mại tháng 12:</strong> miễn phí giao hàng nội thành cho đơn từ 3kg</span>
         <span class="announce-item">🦀 Cua thịt <strong>410k/kg</strong>, cua gạch <strong>550k/kg</strong>, size 2–3 con một ký</span>
-        <span class="announce-item">✅ Cua không sống khi nhận thì hoàn hàng</span>
+        <span class="announce-item">✅ Bao cua sống tới tay, có gì không ưng shop hoàn hàng</span>
         <span class="announce-item">🎁 Nhận đặt cua làm quà Tết, đơn số lượng lớn có giá sỉ</span>
         <a class="announce-cta js-zalo" tabindex="-1" href="https://zalo.me/0969936385" target="_blank" rel="noopener" data-product="khuyến mại tháng 12">Mua ngay</a>
       </div>
@@ -518,9 +520,9 @@
             <a class="btn btn-line js-phone" href="tel:0969936385">Gọi <span class="js-phone-text">096 9936385</span></a>
           </div>
           <ul class="facts">
-            <li><strong>Giao 24–48h</strong>khắp cả nước</li>
-            <li><strong>100+ khách</strong>đã đặt cua</li>
-            <li><strong>Cua chết khi nhận</strong>được hoàn hàng</li>
+            <li><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><span><strong>Giao 24–48h</strong>khắp cả nước</span></li>
+            <li><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.2c1.9.6 3.1 2.2 3.5 4.8"/></svg></span><span><strong>100+ khách</strong>đã tin tưởng đặt cua</span></li>
+            <li><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span><strong>Bao cua sống tới tay</strong>có gì không ưng, shop hoàn hàng</span></li>
           </ul>
         </div>
 
@@ -567,7 +569,7 @@
         <ul class="promises">
           <li><h3>Cua Cà Mau chính gốc</h3><p>Không trộn cua nơi khác vào đơn hàng.</p></li>
           <li><h3>Cân đủ, dây nhẹ</h3><p>Cân trừ dây rõ ràng. Muốn xem, shop quay video lúc cân cho bạn.</p></li>
-          <li><h3>Cua không sống thì hoàn hàng</h3><p>Nhận cua thấy con nào chết, bạn chụp ảnh gửi Zalo, shop hoàn hàng.</p></li>
+          <li><h3>Bao cua sống tới tay</h3><p>Nhận cua thấy con nào yếu hay không ưng, bạn chụp ảnh gửi Zalo, shop hoàn hàng cho bạn.</p></li>
           <li><h3>Mở thùng kiểm tra rồi mới trả tiền</h3><p>Shop giao COD: bạn xem cua trước, ưng mới thanh toán.</p></li>
         </ul>
       </div>
